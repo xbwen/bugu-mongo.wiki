@@ -17,7 +17,7 @@ public BuguFS create(String bucketName, long chunkSize)
 ```
 BuguFS fs = BuguFSFactory.getInstance().create();
 ```
-其中，bucketName是mongoDB Java Driver中的叫法，在GridFS中，又被称为namespace（命名空间）。缺省情况下，GridFS把文件保存在fs命名空间里。缺省的文件块大小是256K。关于GridFS更详细的介绍，请查看mongoDB的官方文档。
+缺省情况下，GridFS把文件保存在名称为fs的bucket中，缺省的文件块大小（chunkSize）是256K。
 
 ### BuguFS操作文件
 BuguFS提供了如下操作：
