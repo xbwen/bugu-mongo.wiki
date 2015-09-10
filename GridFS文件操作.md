@@ -297,9 +297,13 @@ int height = size[1];  //高度
 然后，可以通过如下的URL链接来获取文件：
 
 http://www.domain.com/UploadedFile/xxxx.jpg
+
 或者：
+
 http://www.domain.com/UploadedFile/key/value/xxxx.jpg
+
 http://www.domain.com/UploadedFile/key1/value1/key2/value2/xxxx.jpg
+
 其中：
 
 xxxx.jpg——表示文件名，必须提供。
@@ -309,8 +313,11 @@ key、value——表示属性名称、属性值。
 例如：
 
 http://www.domain.com/UploadedFile/2011070799999999999999.jpg
+
 http://www.domain.com/UploadedFile/bucket/images/2011070799999999999999.jpg
+
 http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
+
 http://www.domain.com/UploadedFile/author/Frank/dimension/small/2011070799999999999999.jpg
 
 有2点需要特别注意的是：
@@ -318,9 +325,11 @@ http://www.domain.com/UploadedFile/author/Frank/dimension/small/2011070799999999
 （1）如果保存文件的时候使用了bucketName，则获取文件的时候，需要指定bucket，如：
 
 http://www.domain.com/UploadedFile/bucket/images/2011070799999999999999.jpg
+
 （2）经过ImageUploader.compress()压缩后的图片，默认有一个尺寸属性，属性名称是"dimension"，属性值就是compress()函数中的参数值。如：
 
 http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
+
 前面配置的Servlet，可以通过它访问任何bucket中的文件。你可以把它配置成只允许访问某个bucket，或者禁止访问某个bucket。如，只允许通过该Servlet访问images这个bucket中的文件：
 ```
 <servlet>
@@ -359,6 +368,7 @@ http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
 那么，正确的获取文件的方式是：
 
 http://www.domain.com/UploadedFile/2011070788888888.mp4?password=xxxxxx
+
 其中，xxxxxx是密码abcd经过MD5加密后的字符串。
 
 UploadedFileServlet有2个特点：
