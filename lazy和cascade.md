@@ -83,7 +83,7 @@ public class Father implements BuguEntity{
 }
 ```
 这里，没有设置任何关联操作。因此，向MongoDB中插入foo的时候，无法关联插入father。只能分别创建，如下：
-
+```
 FooDao fooDao = ...
 FatherDao fatherDao = ...
 
