@@ -367,7 +367,7 @@ http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
 ```
 那么，正确的获取文件的方式是：
 
-http://www.domain.com/UploadedFile/2011070788888888.mp4?password=xxxxxx
+\http://www.domain.com/UploadedFile/2011070788888888.mp4?password=xxxxxx
 
 其中，xxxxxx是密码abcd经过MD5加密后的字符串。
 
