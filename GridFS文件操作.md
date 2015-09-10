@@ -330,6 +330,8 @@ http://www.domain.com/UploadedFile/bucket/images/2011070799999999999999.jpg
 ```
 http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
 ```
+
+### 文件访问保护
 前面配置的Servlet，可以通过它访问任何bucket中的文件。你可以把它配置成只允许访问某个bucket，或者禁止访问某个bucket。如，只允许通过该Servlet访问images这个bucket中的文件：
 ```
 <servlet>
