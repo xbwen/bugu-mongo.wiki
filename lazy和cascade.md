@@ -118,7 +118,7 @@ fooDao.insert(foo);  //会关联保存father
 
 关联创建——cascade的值中包含字符“C”。当向MongoDB中插入foo的时候，如果father没有还没有被保存到数据库中，则会关联创建。
 
-关联读取——cascade的值中包含支付“R”。当从数据库中取出foo的时候，会关联取出father对象。
+关联读取——cascade的值中包含字符“R”。当从数据库中取出foo的时候，会关联取出father对象。
 
 关联修改——cascade的值中包含字符“U”。当保存foo的时候，如果father发生了变化，则会关联保存该变化。
 
