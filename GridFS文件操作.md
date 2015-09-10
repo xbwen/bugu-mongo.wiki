@@ -7,11 +7,11 @@ BuguMongo框架提供了工厂类BuguFSFactory，用于创建BuguFS对象：
 ```
 public BuguFS create()
 
-public BuguFS create(String bucketName)
+public BuguFS create(String bucket)
 
 public BuguFS create(long chunkSize)
 
-public BuguFS create(String bucketName, long chunkSize)
+public BuguFS create(String bucket, long chunkSize)
 ```
 例如：
 ```
@@ -176,10 +176,10 @@ public class FileUploadController {
 
 }
 ```
-如果需要把文件上传到指定的namespace（bucket）中，或者要设置文件块的大小，代码可以这样写：
+如果需要把文件上传到指定的bucket中，或者要设置文件块的大小，代码可以这样写：
 ```
 Uploader uploader = new Uploader(file, originalName);  //不重命名，使用原文件名
-uploader.setBucketName("attach");  //相应的Collection为：attach.files 和 attach.chunks
+uploader.setBucket("attach");  //相应的Collection为：attach.files 和 attach.chunks
 uploader.setChunkSize(64L * 1024L);  //64K
 uploader.save();
 ```
@@ -211,7 +211,7 @@ public class CreateProductAction extends ActionSupport{
         Watermark watermark = new Watermark();
         watermark.setImagePath("/root/website/images/watermark.png");
         ImageUploader uploader = new ImageUploader(img, imgFileName, true);
-        uploader.setBucketName("images");
+        uploader.setBucket("images");
         uploader.save(watermark);
         product.setPicture(uploader.getFilename());
         productDao.save(product);
@@ -322,7 +322,7 @@ http://www.domain.com/UploadedFile/author/Frank/dimension/small/2011070799999999
 ```
 有2点需要特别注意的是：
 
-（1）如果保存文件的时候使用了bucketName，则获取文件的时候，需要指定bucket，如：
+（1）如果保存文件的时候设置了bucket的名称，则获取文件的时候，需要指定bucket，如：
 ```
 http://www.domain.com/UploadedFile/bucket/images/2011070799999999999999.jpg
 ```
