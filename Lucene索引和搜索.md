@@ -8,7 +8,43 @@ bugu-mongo集成了Lucene的功能。当往MongoDB中新增一个Document时，�
 
 5个类：BuguIndex、BuguParser、BuguSearcher、BuguHighlighter、IndexRebuilder
 
-## 步骤一：在Entity上加注解
+## 步骤一：设置索引参数
+首先，系统初始化的时候，需要设置BuguIndex的各个参数，并执行open()方法，代码例子如下：
+```
+BuguIndex index = BuguIndex.getInstance();
+
+index.setDirectoryPath("/root/lucene_index/");
+Version version = index.getVersion();
+index.setAnalyzer(new StandardAnalyzer(version));
+index.setIndexReopenPeriod(60L*1000L);
+
+index.open();
+```
+退出系统的时候，记得关闭索引：
+```
+index.close();
+```
+与BuguConnection一样，你也可以把BuguIndex看作是配置文件，它也是一个单例模式，bugu-mongo框架中Lucene相关的组件，会自动使用BuguIndex的实例。
+
+上述代码中，各个方法的含义都很直观。其中：
+
+bugu-mongo使用FSDirectory存储索引，通过setDirectoryPath()可以设置索引文件存放的位置。该值必须设置。
+
+bugu-mongo使用当前Lucene的默认版本号。用getVersion()可以获得版本号。如果你不想使用默认的Lucene版本，可以用setVersion()来设置Lucene索引的版本。
+
+你可以用setAnalyzer()来设置你所需要的Analyzer。如果不设置，则BuguIndex默认使用StandardAnalyzer。
+
+setIndexReopenPeriod(long milliseconds)的参数以毫秒为单位，表示索引刷新的时间周期，该参数值根据应用的情况而定。该值可以不设置，默认值为30L*1000L，即30秒。
+
+## 步骤二：在DAO中添加事件监听
+
+如果要对某个Entity建立Lucene索引，需要在其对应的DAO中添加事件监听。如下：
+```
+//待补充
+```
+当往MongoDB中新增一个Document时，能自动为该Document建立Lucene索引。相应的，当MongoDB中的Document被修改、删除时，对应的Lucene索引也会修改、删除。
+
+## 步骤三：在Entity上加注解
 代码例子如下：
 ```
 package com.bugull.mongo.test;
@@ -151,35 +187,7 @@ unfit——float型，表示不满足比较条件时该Document的boost值，缺
 
 在一个Entity类上只能有一个@BoostSwitch注解。
 
-## 步骤二：设置索引参数
-首先，系统初始化的时候，需要设置BuguIndex的各个参数，并执行open()方法，代码例子如下：
-```
-BuguIndex index = BuguIndex.getInstance();
-
-index.setDirectoryPath("/root/lucene_index/");
-Version version = index.getVersion();
-index.setAnalyzer(new StandardAnalyzer(version));
-index.setIndexReopenPeriod(60L*1000L);
-
-index.open();
-```
-退出系统的时候，记得关闭索引：
-```
-index.close();
-```
-与BuguConnection一样，你也可以把BuguIndex看作是配置文件，它也是一个单例模式，bugu-mongo框架中Lucene相关的组件，会自动使用BuguIndex的实例。
-
-上述代码中，各个方法的含义都很直观。其中：
-
-bugu-mongo使用FSDirectory存储索引，通过setDirectoryPath()可以设置索引文件存放的位置。该值必须设置。
-
-bugu-mongo使用当前Lucene的默认版本号。用getVersion()可以获得版本号。如果你不想使用默认的Lucene版本，可以用setVersion()来设置Lucene索引的版本。
-
-你可以用setAnalyzer()来设置你所需要的Analyzer。如果不设置，则BuguIndex默认使用StandardAnalyzer。
-
-setIndexReopenPeriod(long milliseconds)的参数以毫秒为单位，表示索引刷新的时间周期，该参数值根据应用的情况而定。该值可以不设置，默认值为30L*1000L，即30秒。
-
-## 步骤三：搜索
+## 步骤四：搜索
 通过上面的设置，BuguMongo能够实现Entity和Lucene索引之间的自动同步，你只要实现搜索就行了。最基本的搜索的例子如下：
 ```
 Query query = BuguParser.parse("introduce", "谷歌");
