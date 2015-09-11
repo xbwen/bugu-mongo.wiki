@@ -4,7 +4,7 @@ bugu-mongo集成了Lucene的功能。当往MongoDB中新增一个Document时，�
 
 在Lucene集成方面，BuguMongo提供了：
 
-10个注解：@Indexed、@IndexProperty、@IndexEmbed、@IndexEmbedList、@IndexRef、@IndexRefList、@IndexRefBy、@IndexEmbedBy、@IndexFilter、@BoostSwitch
+9个注解：@IndexProperty、@IndexEmbed、@IndexEmbedList、@IndexRef、@IndexRefList、@IndexRefBy、@IndexEmbedBy、@IndexFilter、@BoostSwitch
 
 5个类：BuguIndex、BuguParser、BuguSearcher、BuguHighlighter、IndexRebuilder
 
@@ -27,7 +27,6 @@ import com.bugull.mongo.lucene.annotations.Compare;
 import java.util.List;
 
 @Entity
-@Indexed
 public class Foo implements BuguEntity{
     @Id
     private String id;
@@ -66,9 +65,6 @@ public class FatherFoo implements BuguEntity{
 }
 ```
 各个注解的含义如下：
-
-### @Indexed
-表示需要对该Entity建索引。该Entity上必须要有@Entity和@Id注解，@Indexed才能起作用。
 
 ### @IndexProperty
 表示需要对该属性建立索引。
