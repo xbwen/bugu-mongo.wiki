@@ -47,4 +47,16 @@ FooDao dao = new FooDao();
 double d = dao.max("embed.x");
 ```
 ### Aggregation
-待补充。
+bugu-mongo框架使用BuguAggregation类来实现aggregate的功能，其用法与BuguQuery类似。
+
+一段代码示例如下：
+```
+AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
+DBObject match = dao.query().greaterThanEquals("score", 60).getCondition();
+DBObject group = new BasicDBObject();
+group.put("_id", null);
+group.put("average", new BasicDBObject("$avg", "$score"));
+Iterable<DBObject> results = dao.aggregate().match(match).group(group).results();
+DBObject dbo = results[0];
+System.out.println(dbo.get("average"));
+```
