@@ -59,6 +59,7 @@ BuguAggregation agg = dao.aggregate();
 BuguAggregation包括如下方法：
 ```
 /*pipeline方法*/
+
 public BuguAggregation project(DBObject dbo)
 
 public BuguAggregation match(String key, Object value)
@@ -78,6 +79,7 @@ public BuguAggregation sort(String orderBy)
 public BuguAggregation sort(DBObject dbo)
 
 /*返回结果*/
+
 public Iterable<DBObject> results()
 ```
 一段代码示例如下：
