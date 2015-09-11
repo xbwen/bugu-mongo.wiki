@@ -58,6 +58,7 @@ BuguAggregation agg = dao.aggregate();
 ```
 BuguAggregation包括如下方法：
 ```
+/*pipeline方法*/
 public BuguAggregation project(DBObject dbo)
 
 public BuguAggregation match(String key, Object value)
