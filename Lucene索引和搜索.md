@@ -40,7 +40,14 @@ setIndexReopenPeriod(long milliseconds)的参数以毫秒为单位，表示索�
 
 如果要对某个Entity建立Lucene索引，需要在其对应的DAO中添加事件监听。如下：
 ```
-//待补充
+public class FooDao extends BuguDao<Foo> {
+    
+    public FooDao(){
+        super(Foo.class);
+        super.addEntityListener(new LuceneEntityListener(Foo.class));
+    }
+
+}
 ```
 当往MongoDB中新增一个Document时，能自动为该Document建立Lucene索引。相应的，当MongoDB中的Document被修改、删除时，对应的Lucene索引也会修改、删除。
 
