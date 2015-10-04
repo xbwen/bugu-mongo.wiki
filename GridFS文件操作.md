@@ -133,7 +133,7 @@ public Uploader(byte[] data, String originalName)
 
 public Uploader(byte[] data, String originalName, boolean rename)
 ```
-上面这些构造函数，如果rename = false，则以提供的originalName作为文件名来保存文件。如果rename = true，则会对文件进行重命名，由系统生成一个形如“2011070799999999999999.doc”的文件名，其中，20110707为日期，9999999999999为当前时间的纳秒数（long值）。
+上面这些构造函数，如果rename = false，则以提供的originalName作为文件名来保存文件。如果rename = true，则会对文件进行重命名，由系统生成一个形如“581b4a28-9b5a-4c7c-8a14-6b8695852ba5.doc”的文件名，这是一个UUID字符串。
 
 这里，以一个简单的新闻系统为例。
 
@@ -158,7 +158,7 @@ public class CreateNewsAction extends ActionSupport{
     ...
 }
 ```
-上面的代码中，因为rename = true，因此，uploader.getFilename()，返回的是，文件经过保存以后，系统自动生成的文件名（含扩展名），格式如：2011070799999999999999.doc，其中，20110707为日期，9999999999999为当前时间的纳秒数。news实体中attachment值，就是这个字符串。
+上面的代码中，因为rename = true，因此，uploader.getFilename()，返回的是，文件经过保存以后，系统自动生成的文件名（含扩展名），格式如：581b4a28-9b5a-4c7c-8a14-6b8695852ba5.doc。news实体中attachment值，就是这个字符串。
 
 如果是使用SpringMVC，那么Controller的代码示例如下：
 ```
@@ -270,7 +270,7 @@ public class CreateProductAction extends ActionSupport{
     ...
 }
 ```
-public void compress(String dimension, int maxWidth, int maxHeight) 方法中，dimension是指图片尺寸的类型，用来区分同一图片的不同尺寸的拷贝。经过compress方法压缩保存后的图片文件，和原图有相同的filename，例如，同样是2011070799999999999999.jpg。
+public void compress(String dimension, int maxWidth, int maxHeight) 方法中，dimension是指图片尺寸的类型，用来区分同一图片的不同尺寸的拷贝。经过compress方法压缩保存后的图片文件，和原图有相同的filename。
 
 ### 获取图片尺寸
 通过ImageUploader上传的图片，经过保存后，还可以取得图片的宽度和高度，代码示例如下：
@@ -312,23 +312,23 @@ key、value——表示属性名称、属性值。
 
 例如：
 ```
-http://www.domain.com/UploadedFile/2011070799999999999999.jpg
+http://www.domain.com/UploadedFile/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 
-http://www.domain.com/UploadedFile/bucket/images/2011070799999999999999.jpg
+http://www.domain.com/UploadedFile/bucket/images/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 
-http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
+http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 
-http://www.domain.com/UploadedFile/author/Frank/dimension/small/2011070799999999999999.jpg
+http://www.domain.com/UploadedFile/author/Frank/dimension/small/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 ```
 有2点需要特别注意的是：
 
 （1）如果保存文件的时候设置了bucket的名称，则获取文件的时候，需要指定bucket，如：
 ```
-http://www.domain.com/UploadedFile/bucket/images/2011070799999999999999.jpg
+http://www.domain.com/UploadedFile/bucket/images/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 ```
 （2）经过ImageUploader.compress()压缩后的图片，默认有一个尺寸属性，属性名称是"dimension"，属性值就是compress()函数中的参数值。如：
 ```
-http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
+http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 ```
 
 ### 文件访问保护
@@ -369,7 +369,7 @@ http://www.domain.com/UploadedFile/dimension/small/2011070799999999999999.jpg
 ```
 那么，正确的获取文件的方式是：
 ```
-http://www.domain.com/UploadedFile/2011070788888888.mp4?password=xxxxxx
+http://www.domain.com/UploadedFile/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.mp4?password=xxxxxx
 ```
 其中，xxxxxx是密码abcd经过MD5加密后的字符串。
 
