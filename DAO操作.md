@@ -45,120 +45,7 @@ public WriteResult remove(String key, Object value)  //按条件删除
 
 public WriteResult remove(BuguQuery query)  //按条件删除
 ```
-### 修改
-对于修改过的对象，可以调用如下方法进行保存：
-```
-public WriteResult save(T t)
-```
-除此之外，mongoDB还提供了大量的对数据记录进行直接修改的方法。这些方法实在太多了，而且还在不断增加，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
-```
-BuguUpdater updater = dao.update();
-```
-我们看看BuguUpdater类中有哪些方法：
-```
-/* 修改属性值 */
 
-public WriteResult set(BuguQuery query, String key, Object value)
-
-public WriteResult set(BuguQuery query, Map values)
-
-public WriteResult set(T t, String key, Object value)
-
-public WriteResult set(String id, String key, Object value)
-
-public WriteResult set(T t, Map values)
-
-public WriteResult set(String id, Map values)
-
-/* 删除属性列 */
-
-public WriteResult unset(T t, String... keys)
-
-public WriteResult unset(String id, String... keys)
-
-public WriteResult unset(BuguQuery query, String... keys)
-
-/* 增加、减少数值 */
-
-public WriteResult inc(T t, String key, Object value)
-
-public WriteResult inc(String id, String key, Object value)
-
-public WriteResult inc(BuguQuery query, String key, Object value)
-
-/* 乘以某个数值 */
-
-public WriteResult mul(T t, String key, Object value)
-
-public WriteResult mul(String id, String key, Object value)
-
-public WriteResult mul(BuguQuery query, String key, Object value)
-
-/* 数组操作 */
-
-public WriteResult push(T t, String key, Object value)
-
-public WriteResult push(String id, String key, Object value)
-
-public WriteResult push(BuguQuery query, String key, Object value)
-
-public WriteResult pushEach(T t, String key, List valueList)
-
-public WriteResult pushEach(String id, String key, List valueList)
-
-public WriteResult pushEach(BuguQuery query, String key, List valueList)
-
-public WriteResult pull(T t, String key, Object value)
-
-public WriteResult pull(String id, String key, Object value)
-
-public WriteResult pull(BuguQuery query, String key, Object value)
-
-public WriteResult popFirst(T t, String key)
-
-public WriteResult popFirst(String id, String key)
-
-public WriteResult popFirst(BuguQuery query, String key)
-
-public WriteResult popLast(T t, String key)
-
-public WriteResult popLast(String id, String key)
-
-public WriteResult popLast(BuguQuery query, String key)
-
-/* 设置成较小值 */
-
-public WriteResult min(T t, String key, Object value)
-
-public WriteResult min(String id, String key, Object value)
-
-public WriteResult min(BuguQuery query, String key, Object value)
-
-/* 设置成较大值 */
-
-public WriteResult max(T t, String key, Object value)
-
-public WriteResult max(String id, String key, Object value)
-
-public WriteResult max(BuguQuery query, String key, Object value)
-
-/* 按位操作 */
-
-public WriteResult bitwise(T t, String key, int value, Bitwise bitwise)
-
-public WriteResult bitwise(String id, String key, int value, Bitwise bitwise)
-
-public WriteResult bitwise(BuguQuery query, String key, int value, Bitwise bitwise)
-```
-例：
-```
-FooDao dao = new FooDao();
-Foo foo = dao.query().is("name", "Frank").result();
-
-dao.update().set(foo, "level", 5);  //把foo的level值修改为5
-
-dao.update().inc(foo, "level", 10);  //把foo的level值增加10
-```
 ### 基本查询
 BuguDao类中提供了一些基本的查询方法，如下：
 ```
@@ -314,6 +201,70 @@ Foo foo = dao.query().is("father", father).result();  //用FatherFoo对象作为
 ```
 List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timestamp: -1}").results();
 ```
+
+### 修改
+对于修改过的对象，可以调用如下方法进行保存：
+```
+public WriteResult save(T t)
+```
+
+### 更新
+mongoDB提供了大量的对数据记录进行直接更新的方法，这些方法实在太多了，而且还在不断增加，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
+```
+BuguUpdater updater = dao.update();
+```
+我们看看BuguUpdater类中有哪些方法：
+```
+/* 设置更新条件 */
+
+public BuguUpdater<T> set(String key, Object value)
+
+public BuguUpdater<T> unset(String key)
+
+public BuguUpdater<T> inc(String key, Object value)
+
+public BuguUpdater<T> mul(String key, Object value)
+
+public BuguUpdater<T> addToSet(String key, Object value)
+
+public BuguUpdater<T> push(String key, Object value)
+
+public BuguUpdater<T> pushEach(String key, List valueList)
+
+public BuguUpdater<T> pull(String key, Object value)
+
+public BuguUpdater<T> pullAll(String key, Object... valueArray)
+
+public BuguUpdater<T> popFirst(String id, String key)
+
+public BuguUpdater<T> popLast(String id, String key)
+
+public BuguUpdater<T> min(String id, String key, Object value)
+
+public BuguUpdater<T> max(String key, Object value)
+
+public BuguUpdater<T> bitwise(String id, String key, int value, Bitwise bitwise)
+
+/* 执行修改操作 */
+
+public WriteResult execute(T t)
+
+public WriteResult execute(String id)
+
+public WriteResult execute(BuguQuery query)
+
+public WriteResult execute()
+
+```
+与BuguQuery类似，BuguUpdager支持连缀的书写形式，例如：
+```
+FooDao dao = new FooDao();
+Foo foo = dao.query().is("name", "Frank").result();
+
+dao.update().set("name", "Franky).inc("level", 1).execute(foo);  //把foo的name改成为Franky，并且把level值增加1
+
+```
+
 ### 注意事项
 1、对于数组、List、Set，在MongoDB中都被保存成数组，可以用push、pull等方法对其进行操作。
 
