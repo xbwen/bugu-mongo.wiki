@@ -1,4 +1,4 @@
-bugu-mongo是基于微内核（Microkernel）架构的，其核心是bugu-mongo-core模块，可以在这个核心上进行扩展。
+bugu-mongo是基于微内核（Microkernel）架构的，其核心是bugu-mongo-core模块，可以在这个核心模块上进行扩展。
 
 实际上，bugu-mongo-fs模块和bugu-mongo-lucene模块，都是基于core模块的扩展。
 
@@ -45,3 +45,39 @@ conn.setDatabase("test");
 conn.connect();
 ```
 ### 示例
+假设对于Foo实体，有对象被删除的时候，我们都需要在日志中记录下来。
+
+步骤一：实现一个监听器
+```
+public class MyFooListener implements EntityListener {
+
+    @Override
+    public void entityInserted(BuguEntity entity) {
+        //do nothing
+    }
+
+    @Override
+    public void entityUpdated(BuguEntity entity) {
+        //do nothing
+    }
+
+    @Override
+    public void entityDeleted(BuguEntity entity) {
+        System.out.println("entity has been deleted! id is: " + entity.getId());
+    }
+
+}
+```
+
+步骤二：往FooDao中添加监听器
+```
+public class FooDao extends BuguDao<Foo> {
+    
+    public FooDao(){
+        super(Foo.class);
+        super.addEntityListener(new MyFooListener());
+    }
+
+}
+```
+完成！
