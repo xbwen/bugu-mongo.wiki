@@ -201,13 +201,11 @@ Foo foo = dao.query().is("father", father).result();  //用FatherFoo对象作为
 ```
 List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timestamp: -1}").results();
 ```
-
 ### 修改
 对于修改过的对象，可以调用如下方法进行保存：
 ```
 public WriteResult save(T t)
 ```
-
 ### 更新
 mongoDB提供了大量的对数据记录进行直接更新的方法，这些方法实在太多了，而且还在不断增加，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
 ```
@@ -254,7 +252,6 @@ public WriteResult execute(String id)
 public WriteResult execute(BuguQuery query)
 
 public WriteResult execute()
-
 ```
 与BuguQuery类似，BuguUpdager支持连缀的书写形式，例如：
 ```
@@ -262,9 +259,7 @@ FooDao dao = new FooDao();
 Foo foo = dao.query().is("name", "Frank").result();
 
 dao.update().set("name", "Franky).inc("level", 1).execute(foo);  //把foo的name改成为Franky，并且把level值增加1
-
 ```
-
 ### 注意事项
 1、对于数组、List、Set，在MongoDB中都被保存成数组，可以用push、pull等方法对其进行操作。
 
