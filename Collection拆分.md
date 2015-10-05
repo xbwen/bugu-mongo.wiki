@@ -33,16 +33,17 @@ public void setSplitSuffix(String s)
 ```
 例如，插入数据：
 ```
+//保存Friend数据到不同的表中
 Friend f1 = new Friend();
 f1.setName("Frank");
-f1.setProvince("Zhejiang");
+f1.setProvince("zhejiang");
         
 dao.setSplitSuffix(f1.getProvince());
 dao.save(f1);
         
 Friend f2 = new Friend();
 f2.setName("Tom");
-f2.setProvince("Shanghai");
+f2.setProvince("shanghai");
         
 dao.setSplitSuffix(f2.getProvince());
 dao.save(f2);
@@ -50,8 +51,9 @@ dao.save(f2);
 
 查询数据：
 ```
+//只查询friend-zhejiang表中的数据
 FriendDao dao = new FriendDao();
-dao.setSplitSuffix("Zhejiang");
+dao.setSplitSuffix("zhejiang");
         
 List<Friend> list = dao.findAll();
 for(Friend f : list){
