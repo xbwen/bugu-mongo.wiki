@@ -14,6 +14,8 @@ bugu-mongo支持对集合的拆分，可以按年、月、日、自定义字符�
 * SplitType.STRING——按自定义的字符串拆分
 
 如果不设置@Entity的split属性，则其默认值为NONE，表示不拆分。
+
+例：
 ```
 @Entity(split = SplitType.STRING)
 public class Friend extends SimpleEntity {
