@@ -49,9 +49,15 @@ BuguAggregation包括如下方法：
 
 public BuguAggregation project(DBObject dbo)
 
+public BuguAggregation project(String jsonString)
+
+public BuguAggregation projectInclude(String... fields)
+
 public BuguAggregation match(String key, Object value)
 
 public BuguAggregation match(DBObject dbo)
+
+public BuguAggregation match(BuguQuery query)
 
 public BuguAggregation limit(int n)
 
@@ -61,9 +67,13 @@ public BuguAggregation unwind(String field)
 
 public BuguAggregation group(DBObject dbo)
 
-public BuguAggregation sort(String orderBy)
+public BuguAggregation group(String jsonString)
+
+public BuguAggregation sort(String jsonString)
 
 public BuguAggregation sort(DBObject dbo)
+
+public BuguAggregation out(String target)
 
 /*返回结果*/
 
@@ -73,13 +83,14 @@ public Iterable<DBObject> results()
 ```
 AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
 DBObject match = dao.query().greaterThanEquals("score", 60).getCondition();
-DBObject group = new BasicDBObject();
+String group = "{_id:null, average:{'$avg':'$score'}}";
 group.put("_id", null);
 group.put("average", new BasicDBObject("$avg", "$score"));
 Iterable<DBObject> results = dao.aggregate().match(match).group(group).results();
 DBObject dbo = results[0];
 System.out.println(dbo.get("average"));
 ```
+更多的BuguAggregation的使用示例，请参考项目源代码中的单元测试部分。
 
 ### MapReduce
 
