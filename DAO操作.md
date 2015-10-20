@@ -62,7 +62,11 @@ BuguUpdater updater = dao.update();
 
 public BuguUpdater<T> set(String key, Object value)
 
+public BuguUpdater<T> set(Map<String, Object> map)
+
 public BuguUpdater<T> unset(String key)
+
+public BuguUpdater<T> unset(String... keys)
 
 public BuguUpdater<T> inc(String key, Object value)
 
