@@ -82,15 +82,15 @@ public BuguUpdater<T> pull(String key, Object value)
 
 public BuguUpdater<T> pullAll(String key, Object... valueArray)
 
-public BuguUpdater<T> popFirst(String id, String key)
+public BuguUpdater<T> popFirst(String key)
 
-public BuguUpdater<T> popLast(String id, String key)
+public BuguUpdater<T> popLast(String key)
 
-public BuguUpdater<T> min(String id, String key, Object value)
+public BuguUpdater<T> min(String key, Object value)
 
 public BuguUpdater<T> max(String key, Object value)
 
-public BuguUpdater<T> bitwise(String id, String key, int value, Bitwise bitwise)
+public BuguUpdater<T> bitwise(String key, int value, Bitwise bitwise)
 
 /* 执行更新操作 */
 
