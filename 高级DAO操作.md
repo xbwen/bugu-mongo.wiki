@@ -20,6 +20,10 @@ public double min(String key, BuguQuery query)
 public double sum(String key)
 
 public double sum(String key, BuguQuery query)
+
+public double average(String key)
+
+public double average(String key, BuguQuery query)
 ```
 示例代码：
 ```
@@ -83,7 +87,7 @@ public Iterable<DBObject> results()
 ```
 AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
 DBObject match = dao.query().greaterThanEquals("score", 60).getCondition();
-String group = "{_id:null, average:{'$avg':'$score'}}";
+DBObject group = new BasicDBObject();
 group.put("_id", null);
 group.put("average", new BasicDBObject("$avg", "$score"));
 Iterable<DBObject> results = dao.aggregate().match(match).group(group).results();
