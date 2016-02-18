@@ -51,6 +51,12 @@ BuguAggregation包括如下方法：
 ```
 /*pipeline方法*/
 
+public BuguAggregation lookup(DBObject dbo)
+
+public BuguAggregation lookup(String jsonString)
+
+public BuguAggregation lookup(Lookup lookup)
+
 public BuguAggregation project(DBObject dbo)
 
 public BuguAggregation project(String jsonString)
