@@ -51,9 +51,11 @@ public WriteResult remove(BuguQuery query)  //按条件删除
 ```
 public WriteResult save(T t)
 ```
+
 ### 更新
 mongoDB提供了大量的对数据记录进行直接更新的方法，这些方法实在太多了，而且还在不断增加，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
 ```
+FooDao dao = new FooDao();
 BuguUpdater updater = dao.update();
 ```
 我们看看BuguUpdater类中有哪些方法：
@@ -269,6 +271,33 @@ Foo foo = dao.query().is("father", father).result();  //用FatherFoo对象作为
 ```
 List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timestamp: -1}").results();
 ```
+
+### findAndModify
+BuguDao提供了各种类型的findAndModify、findAndRemove操作，用于查询并修改/删除数据：
+```
+/*查询并修改数据。可按要求返回修改前、修改后的数据。*/
+
+public T findAndModify(String id, BuguUpdater updater)
+
+public T findAndModify(String id, BuguUpdater updater, boolean returnNew)
+
+public T findAndModify(String key, Object value, BuguUpdater updater)
+
+public T findAndModify(String key, Object value, BuguUpdater updater, boolean returnNew)
+
+public T findAndModify(BuguQuery query, BuguUpdater updater)
+
+public T findAndModify(BuguQuery query, BuguUpdater updater, boolean returnNew)
+
+/*查询并删除数据。返回删除前的数据。*/
+
+public T findAndRemove(String id)
+
+public T findAndRemove(String key, Object value)
+
+public T findAndRemove(BuguQuery query)
+```
+
 ### 注意事项
 1、对于数组、List、Set，在MongoDB中都被保存成数组，可以用push、pull等方法对其进行操作。
 
