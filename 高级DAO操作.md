@@ -6,7 +6,7 @@ AdvancedDao是BuguDao的子类，它主要提供：
 
 (3) MapReduce功能。
 
-### 统计
+## 统计
 AdvancedDao提供如下常用的统计功能，它们都是基于Aggregation实现的。
 ```
 public double max(String key)
@@ -39,7 +39,7 @@ double d = dao.max("embed.x");
 ```
 
 
-### Aggregation
+## Aggregation
 bugu-mongo框架使用BuguAggregation类来实现aggregate的功能，其用法与BuguQuery类似。
 
 得到一个BuguAggregation实例：
@@ -108,9 +108,13 @@ Iterable<DBObject> results = dao.aggregate().match(match).group(group).results()
 DBObject dbo = results[0];
 System.out.println(dbo.get("average"));
 ```
+project和group等方法，其参数不仅支持DBObject，而且还支持JSON字符串。例如：
+
+### 
+
 更多的BuguAggregation的使用示例，请参考项目源代码中的单元测试部分。
 
-### MapReduce
+## MapReduce
 
 AdvancedDao提供了对MapReduce的支持。但鉴于MongoDB的MapReduce性能不是很理想，如果您的数据量非常庞大，请谨慎使用。
 
