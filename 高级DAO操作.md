@@ -63,6 +63,8 @@ public BuguAggregation project(String jsonString)
 
 public BuguAggregation projectInclude(String... fields)
 
+public BuguAggregation project(String key, Object val)
+
 public BuguAggregation match(String key, Object value)
 
 public BuguAggregation match(DBObject dbo)
@@ -74,6 +76,12 @@ public BuguAggregation limit(int n)
 public BuguAggregation skip(int n)
 
 public BuguAggregation unwind(String field)
+
+public BuguAggregation geoNear(DBObject dbo)
+
+public BuguAggregation geoNear(String jsonString)
+
+public BuguAggregation geoNear(GeoNearOptions options)
 
 public BuguAggregation group(DBObject dbo)
 
