@@ -109,9 +109,42 @@ DBObject dbo = results[0];
 System.out.println(dbo.get("average"));
 ```
 project和group等方法，其参数不仅支持DBObject，而且还支持JSON字符串。例如：
+```
+BuguAggregation agg = dao.aggregate();
+agg.group("{_id:'$author', count:{$sum:1}}");
+agg.sort("{count:-1}");
+Iterable<DBObject> it = agg.results();
+```
+### ExpressionBuilder
+为了方便编写聚合代码，bugu-mongo提供了ExpressionBuilder类，用于创建不同的expression表达式。最常用的2个是BooleanBuilder和CondBuilder。
 
-### 
-
+例如，我们需要把图书的价格进行阶梯统计，1-10为一个阶梯，10-20为一个阶梯，20-30为一个阶梯，然后计算出每个阶梯的图书数量：
+```
+BookDao dao = new BookDao();
+        
+BuguAggregation agg = dao.aggregate();
+        
+DBObject cond1 = ExpressionBuilder.cond().ifCondition("{'$lte':['$price', 10]}").thenValue(10).elseValue("$price").build();
+        
+DBObject bool2 = ExpressionBuilder.bool().and("{'$gt':['$price', 10]}", "{'$lte':['$price', 20]}").build();
+DBObject cond2 = ExpressionBuilder.cond().ifCondition(bool2).thenValue(20).elseValue("$price").build();
+        
+DBObject bool3 = ExpressionBuilder.bool().and("{'$gt':['$price', 20]}", "{'$lte':['$price', 30]}").build();
+DBObject cond3 = ExpressionBuilder.cond().ifCondition(bool3).thenValue(30).elseValue("$price").build();
+        
+agg.project("price", cond1);
+agg.project("price", cond2);
+agg.project("price", cond3);
+        
+agg.group("{_id:'$price', count:{$sum:1}}");
+        
+Iterable<DBObject> it = agg.results();
+for(DBObject dbo : it){
+    System.out.print(dbo.get("_id"));
+    System.out.print(" : ");
+    System.out.println(dbo.get("count"));
+}
+```
 更多的BuguAggregation的使用示例，请参考项目源代码中的单元测试部分。
 
 ## MapReduce
