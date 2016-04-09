@@ -38,7 +38,6 @@ FooDao dao = new FooDao();
 double d = dao.max("embed.x");
 ```
 
-
 ## Aggregation
 bugu-mongo框架使用BuguAggregation类来实现aggregate的功能，其用法与BuguQuery类似。
 
@@ -115,8 +114,48 @@ agg.group("{_id:'$author', count:{$sum:1}}");
 agg.sort("{count:-1}");
 Iterable<DBObject> it = agg.results();
 ```
+### Lookup
+从mongoDB 3.2开始，聚合操作开始支持lookup功能。lookup相当于SQL中的left outer join。详见[MongoDB官方文档](https://docs.mongodb.org/master/reference/operator/aggregation/lookup/)。
+
+bugu-mongo中提供了辅助类Lookup，用于简化该功能的实现。Lookup的构造函数如下：
+```
+public Lookup(String from, String localField, String foreignField, String as)
+```
+例：
+
+假如有图书类Book、评论类Comment，两者之间通过图书的title来关联（现实中这样不太合理，这只是个例子）。
+```
+@Entity
+public class Book extends SimpleEntity {
+    private String title;
+    private String author;
+    private float price;
+    ...
+}
+
+@Entity
+public class Comment extends SimpleEntity {
+    private String title;
+    private int star;
+    ...
+}
+```
+可以用lookup来关联这2个collection，计算出每位作者的评价得分(start)：
+```
+BookDao dao = new BookDao();
+BuguAggregation agg = dao.aggregate();
+agg.lookup(new Lookup("comment", "title", "title", "book_comment"));
+agg.unwind("$book_comment");
+agg.group("{_id:'$author', averageStar:{$avg:'$book_comment.star'}}");
+agg.sort("{averageStar:-1}");
+Iterable<DBObject> it = agg.results();
+for(DBObject dbo : it){
+    System.out.println(dbo.get("_id"));
+    System.out.println(dbo.get("averageStar"));
+}
+```
 ### ExpressionBuilder
-为了方便编写聚合代码，bugu-mongo提供了ExpressionBuilder类，用于创建不同的expression表达式。最常用的2个是BooleanBuilder和CondBuilder。
+为了方便编写聚合代码，bugu-mongo提供了ExpressionBuilder工具类，用于创建不同的expression表达式。最常用的2个是BooleanBuilder和CondBuilder。
 
 例如，我们需要把图书的价格进行阶梯统计，1-10为一个阶梯，10-20为一个阶梯，20-30为一个阶梯，然后计算出每个阶梯的图书数量：
 ```
