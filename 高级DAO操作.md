@@ -140,7 +140,7 @@ public class Comment extends SimpleEntity {
     ...
 }
 ```
-可以用lookup来关联这2个collection，计算出每位作者的评价得分(start)：
+可以用lookup来关联这2个collection，计算出每位作者的评价得分(star)：
 ```
 BookDao dao = new BookDao();
 BuguAggregation agg = dao.aggregate();
@@ -154,6 +154,7 @@ for(DBObject dbo : it){
     System.out.println(dbo.get("averageStar"));
 }
 ```
+
 ### ExpressionBuilder
 为了方便编写聚合代码，bugu-mongo提供了ExpressionBuilder工具类，用于创建不同的expression表达式。最常用的2个是BooleanBuilder和CondBuilder。
 
