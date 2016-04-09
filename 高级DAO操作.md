@@ -140,11 +140,47 @@ public class Comment extends SimpleEntity {
     ...
 }
 ```
-可以用lookup来关联这2个collection，计算出每位作者的评价得分(star)：
+可以用lookup来关联这2个collection，计算出每位作者的平均得分(star)：
 ```
 BookDao dao = new BookDao();
 BuguAggregation agg = dao.aggregate();
 agg.lookup(new Lookup("comment", "title", "title", "book_comment"));
+agg.unwind("$book_comment");
+agg.group("{_id:'$author', averageStar:{$avg:'$book_comment.star'}}");
+agg.sort("{averageStar:-1}");
+Iterable<DBObject> it = agg.results();
+for(DBObject dbo : it){
+    System.out.println(dbo.get("_id"));
+    System.out.println(dbo.get("averageStar"));
+}
+```
+就像前面说的，通过title来关联，仅仅是为了举例的需要。在实际的应用中，更合理的设计，应该是通过@Ref来关联。
+
+通过@Ref或者@RefList来关联的属性，如果要进行lookup操作，则必须将其设置成为reduced=true。
+
+例如：
+```
+@Entity
+public class Book extends SimpleEntity {
+    private String title;
+    private String author;
+    private float price;
+    ...
+}
+
+@Entity
+public class CoolComment extends SimpleEntity {
+    @Ref(reduced = true)
+    private Book book;
+    private int star;
+    ...
+}
+```
+计算出每位作者的平均得分(star)：
+```
+BookDao dao = new BookDao();
+BuguAggregation agg = dao.aggregate();
+agg.lookup(new Lookup("coolcomment", "_id", "book", "book_comment"));
 agg.unwind("$book_comment");
 agg.group("{_id:'$author', averageStar:{$avg:'$book_comment.star'}}");
 agg.sort("{averageStar:-1}");
