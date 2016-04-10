@@ -119,6 +119,13 @@ Iterable<DBObject> it = agg.results();
 
 bugu-mongo中提供了辅助类Lookup，用于简化该功能的实现。Lookup的构造函数如下：
 ```JAVA
+/**
+ * constructor
+ * @param from 需要join的另一个表
+ * @param localField 本表的字段名称
+ * @param foreignField 需要join的字段
+ * @param as 添加到本表的新的数组名称
+ */
 public Lookup(String from, String localField, String foreignField, String as)
 ```
 例：
