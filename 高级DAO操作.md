@@ -163,7 +163,7 @@ for(DBObject dbo : it){
 ```
 就像前面说的，通过title来关联，仅仅是为了举例的需要。在实际的应用中，更合理的设计，应该是通过@Ref来关联。
 
-需要特别注意的是，通过@Ref或者@RefList来关联的属性，如果要进行lookup操作，则必须将其设置成为reduced=true。
+需要特别注意的是，通过@Ref来关联的属性，如果要进行lookup操作，则必须将其设置成为reduced=true。
 
 例如：
 ```JAVA
@@ -187,7 +187,7 @@ public class CoolComment extends SimpleEntity {
 ```JAVA
 BookDao dao = new BookDao();
 BuguAggregation agg = dao.aggregate();
-agg.lookup(new Lookup("coolcomment", "_id", "book", "book_comment"));
+agg.lookup(new Lookup("coolcomment", "_id", "book", "book_comment"));  //注意：localField是_id
 agg.unwind("$book_comment");
 agg.group("{_id:'$author', averageStar:{$avg:'$book_comment.star'}}");
 agg.sort("{averageStar:-1}");
