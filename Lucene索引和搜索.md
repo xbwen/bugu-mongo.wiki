@@ -10,7 +10,7 @@ bugu-mongo集成了Lucene的功能。当往MongoDB中新增一个Document时，�
 
 ## 步骤一：设置索引参数
 首先，系统初始化的时候，需要设置BuguIndex的各个参数，并执行open()方法，代码例子如下：
-```
+```JAVA
 BuguIndex index = BuguIndex.getInstance();
 
 index.setDirectoryPath("/root/lucene_index/");
@@ -21,7 +21,7 @@ index.setIndexReopenPeriod(60L*1000L);
 index.open();
 ```
 退出系统的时候，记得关闭索引：
-```
+```JAVA
 index.close();
 ```
 与BuguConnection一样，你也可以把BuguIndex看作是配置文件，它也是一个单例模式，bugu-mongo框架中Lucene相关的组件，会自动使用BuguIndex的实例。
@@ -39,7 +39,7 @@ setIndexReopenPeriod(long milliseconds)的参数以毫秒为单位，表示索�
 ## 步骤二：在DAO中添加事件监听
 
 如果要对某个Entity建立Lucene索引，需要在其对应的DAO中添加事件监听。如下：
-```
+```JAVA
 public class FooDao extends BuguDao<Foo> {
     
     public FooDao(){
@@ -53,7 +53,7 @@ public class FooDao extends BuguDao<Foo> {
 
 ## 步骤三：在Entity上加注解
 代码例子如下：
-```
+```JAVA
 package com.bugull.mongo.test;
 
 import com.bugull.mongo.BuguEntity;
@@ -196,7 +196,7 @@ unfit——float型，表示不满足比较条件时该Document的boost值，缺
 
 ## 步骤四：搜索
 通过上面的设置，BuguMongo能够实现Entity和Lucene索引之间的自动同步，你只要实现搜索就行了。最基本的搜索的例子如下：
-```
+```JAVA
 Query query = BuguParser.parse("introduce", "谷歌");
 BuguSearcher<Foo> searcher = new BuguSearcher(Foo.class);
 searcher.setQuery(query).setSort().setFilter().setPageNumber(1).setPageSize(20).setMaxPage(50);
@@ -216,7 +216,7 @@ pageNumber、pageSize、maxPage的值都可以不设置，默认值为分别为�
 如果没有Filter，则可以不用设置setFilter()。
 
 对于通过@IndexEmbed和@IndexRef嵌入的索引，索引的field名称需要加上该属性的名称作为前缀，如：father.name。参见下面的例子。
-```
+```JAVA
 Query strQuery = BuguParser.parse(new String[]{"introduce","father.name"},"谷歌");
 Query xQuery = BuguParser.parse("embed.x",3.14f);
 Query yQuery = BuguParser.parse("embed.y", 100, 300);
@@ -234,7 +234,7 @@ for(Foo foo : list){
 ```
 ### 获得IndexSearcher
 BuguSearcher能实现大部分常用的搜索功能，但在一些特殊的情况下，你可能需要使用底层的Lucene搜索功能，比如使用Collector，这时，你需要通过调用BuguSearcher的getSearcher()方法，来获得底层Lucene的IndexSearcher，然后用它来进行搜索。
-```
+```JAVA
 BuguSearcher<Foo> searcher = new BuguSearcher(Foo.class);
 IndexSearcher is = searcher.getSearcher();
 Query query = ...
@@ -246,8 +246,8 @@ searcher.close();
 正如前面的例子中看到的那样，BuguParser类提供了对各种数据类型的查询支持，包括数值查询、范围查询等，还提供了MultiFieldQueryParser的功能。
 
 BuguParser提供了一系列静态方法，用于创建Query。
-```
-/*字符串查询*/
+```JAVA
+/* 字符串查询 */
 
 public static Query parseTerm(String field, String value)  //创建一个TermQuery
 
@@ -261,7 +261,7 @@ public static Query parse(String[] fields, String value, Operator op)
 
 public static Query parse(String[] fields, Occur[] occurs, String value)
 
-/*数值查询*/
+/* 数值查询 */
 
 public static Query parse(String field, int value)
 
@@ -271,7 +271,7 @@ public static Query parse(String field, float value)
 
 public static Query parse(String field, double value)
 
-/*数值范围查询*/
+/* 数值范围查询 */
 
 public static Query parse(String field, int minValue, int maxValue)
 
@@ -285,7 +285,7 @@ public static Query parse(String field, Date begin, Date end)
 
 public static Query parse(String field, Timestamp begin, Timestamp end)
 
-/*其它*/
+/* 其它 */
 
 public static Query parse(String field, boolean value)
 
@@ -293,7 +293,7 @@ public static Query parse(String field, char value)
 ```
 ## 辅助工具：重建索引
 在某些情况下，由于特殊的原因，Lucene索引文件没有与MongoDB中的记录一一对应，比如，用shell命令往MongoDB中添加或修改了数据，这时，需要对MongoDB中的文档重新建立Lucene索引。BuguMongo提供了一个类IndexRebuilder来实现该功能。代码例子如下：
-```
+```JAVA
 IndexRebuilder r1 = new IndexRebuilder(Foo.class);
 r1.rebuild();
 ...
@@ -305,7 +305,7 @@ r2.rebuild();
 
 ## 辅助工具：高亮显示
 对搜索结果中的关键词进行高亮显示，是一个经常用到的功能。BuguMongo中提供了一个类BuguHighlighter来实现该功能。代码例子如下：
-```
+```JAVA
 Query query = BuguParser.parse("introduce", "谷歌");
 BuguSearcher<Foo> searcher = new BuguSearcher(Foo.class);
 BuguHighlighter highlighter = new BuguHighlighter("introduce", "谷歌");  //对introduce字段的“谷歌”关键词高亮显示
@@ -316,12 +316,12 @@ searcher.close();
 在网页上，只需要显示foo.introduce字段的内容，其关键字部分，会自动高亮显示。
 
 可以对多个字段中的关键词高亮显示。比如，同时对title、introduce字段中的“谷歌”关键词高亮显示，BuguHighlighter可以这样定义：
-```
+```JAVA
 String[] fields = new String[]{"title", "introduce"};
 BuguHighlighter highlighter = new BuguHighlighter(fields, "谷歌");
 ```
 BuguHighlighter默认将关键词用红色显示，如果需要把它改成其它的显示样式，可以这样定义：
-```
+```JAVA
 BuguHighlighter highlighter = new BuguHighlighter("introduce", "谷歌");
 Formatter formatter = new SimpleHTMLFormatter("<font color=\"#0000FF\"><b>", "</b></font>");  //蓝色，加粗
 highlighter.setFormatter(formatter);
