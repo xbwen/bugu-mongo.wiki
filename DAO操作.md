@@ -154,7 +154,7 @@ public List distinct(String key)
 ### 高级查询
 更高级的查询需要用到BuguQuery类。先看看BuguQuery类中有些什么方法：
 ```JAVA
-/*生成查询条件*/
+/* 生成查询条件 */
 
 public BuguQuery<T> is(String key, Object value)
 
@@ -194,7 +194,7 @@ public BuguQuery<T> or(BuguQuery... qs)
 
 public BuguQuery<T> and(BuguQuery... qs)
 
-/*设置查询参数*/
+/* 设置查询参数 */
 
 public BuguQuery<T> slice(String key, long num)
 
@@ -208,7 +208,7 @@ public BuguQuery<T> pageNumber(int pageNumber)
 
 public BuguQuery<T> pageSize(int pageSize)
 
-/*返回查询结果*/
+/* 返回查询结果 */
 
 public T result()  //返回一个实体
 
