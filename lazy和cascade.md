@@ -10,7 +10,7 @@
 如果是取单条记录，会把这条记录的所有field都取出来，不管该field是否为lazy。也就是说，lazy属性只对取列表的时候起作用。
 
 以一个简单的新闻系统为例：
-```
+```JAVA
 @Entity
 public class News implements BuguEntity{
     @Id
@@ -40,7 +40,7 @@ public class NewsDao extends BuguDao{
 }
 ```
 新闻的内容，是很长的字符串。而显示新闻列表的时候，并不需要把新闻内容取出来。
-```
+```JAVA
 NewsDao dao = new NewsDao();
 List<News> list = dao.query().pageNumber(1).pageSize(100).results();  //取出100条新闻，用于列表显示
 ```
@@ -48,7 +48,7 @@ List<News> list = dao.query().pageNumber(1).pageSize(100).results();  //取出10
 
 ### fetchLazy()
 在某些特殊的应用场合，对于设置了lazy=true的属性，仍然希望它能够在列表中显示。这时候，可以使用辅助工具类BuguMapper中的fetchLazy()方法：
-```
+```JAVA
 NewsDao dao = new NewsDao();
 List<News> list = dao.query().pageNumber(1).pageSize(100).results();  //News中不包含lazy=true的字段
 BuguMapper.fetchLazy(list);  //现在，lazy=true的字段也被取出来了
@@ -61,7 +61,7 @@ fetchLazy()方法虽然用起来很方便，但它是以牺牲性能为代价的
 通过设置cascade属性，可以关联CRUD操作，给编写程序带来很大的方便。
 
 例：
-```
+```JAVA
 @Entity
 public class Foo implements BuguEntity{
     @Id
@@ -83,7 +83,7 @@ public class Father implements BuguEntity{
 }
 ```
 这里，没有设置任何关联操作。因此，向MongoDB中插入foo的时候，无法关联插入father。只能分别创建，如下：
-```
+```JAVA
 FooDao fooDao = ...
 FatherDao fatherDao = ...
 
@@ -97,12 +97,12 @@ foo.setFather(father);
 fooDao.insert(foo);  //再保存foo
 ```
 如果设置成关联创建，如下：
-```
+```JAVA
 @Ref(cascade="C")
 private Father father;
 ```
 那么，创建foo的同时，会关联创建father。
-```
+```JAVA
 FooDao fooDao = ...
 
 Father father = new Father();
@@ -132,26 +132,26 @@ fooDao.insert(foo);  //会关联保存father
 如果没有设置关联读取，即，cascade值中不包含“R”字符，那么，对@Ref、@RefList注解的实体，只有id值，其它值均为null。
 
 以上面的代码为例，如果father属性没有设置关联读取，
-```
+```JAVA
 @Ref
 private Father father;
 ```
 那么，
-```
+```JAVA
 Foo foo = (Foo)fooDao.query().is("id", "4eccbea26c02f26351e56bcc").result();
 Fahter father = foo.getFather();
 String id = father.getId();  //有值
 String name = father.getName();  //值为null
 ```
 如果改为：
-```
+```JAVA
 @Ref(cascade="R")
 private Father father;
 ```
 则father.getName()不为null。
 
 对于没有设置关联读取的@Ref和@RefList属性，如果在某些情况下却又需要用到该属性，那么，可以使用BuguMapper类的fetchCascade()方法，把该属性关联取出。如：
-```
+```JAVA
 Foo foo = (Foo)fooDao.query().is("id", "4eccbea26c02f26351e56bcc").result();
 BuguMapper.fetchCascade(foo, "father");  //关联取出father属性
 Fahter father = foo.getFather();
@@ -164,10 +164,10 @@ BuguMapper.fetchCascade(list, "father");  //关联取出list中每个foo的fathe
 当用fetchCascade()方法取出@RefList注解标注的属性时，会根据注解上的sort属性进行排序。
 
 fetchCascade()方法可以一次关联取出多个@Ref、@RefList属性，如下：
-```
+```JAVA
 BuguMapper.fetchCascade(list, "father", "children");
 ```
 fetchCascade()方法还支持多级关联，可以一级一级往下取，例如：
-```
+```JAVA
 BuguMapper.fetchCascade(list, "father.father");
 ```
