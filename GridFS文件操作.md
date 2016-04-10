@@ -4,7 +4,7 @@ BuguMongo通过BuguFS类来操作GridFS文件系统，能够实现对文件的�
 ### 创建BuguFS对象
 
 BuguMongo框架提供了工厂类BuguFSFactory，用于创建BuguFS对象：
-```
+```JAVA
 public BuguFS create()
 
 public BuguFS create(String bucket)
@@ -14,15 +14,15 @@ public BuguFS create(long chunkSize)
 public BuguFS create(String bucket, long chunkSize)
 ```
 例如：
-```
+```JAVA
 BuguFS fs = BuguFSFactory.getInstance().create();
 ```
 缺省情况下，GridFS把文件保存在名称为fs的bucket中，缺省的文件块大小（chunkSize）是256K。
 
 ### BuguFS操作文件
 BuguFS提供了如下操作：
-```
-/*保存*/
+```JAVA
+/* 保存 */
 
 public void save(File file)
 
@@ -38,13 +38,13 @@ public void save(byte[] data, String filename)
 
 public void save(byte[] data, String filename, Map<String, Object> params)
 
-/*获取一个文件*/
+/* 获取一个文件 */
 
 public GridFSDBFile findOne(String filename)
 
 public GridFSDBFile findOne(DBObject query)
 
-/*获取文件列表*/
+/* 获取文件列表 */
 
 public List<GridFSDBFile> find(DBObject query)
 
@@ -54,13 +54,13 @@ public List<GridFSDBFile> find(DBObject query, String orderBy)
 
 public List<GridFSDBFile> find(DBObject query, String orderBy, int pageNum, int pageSize)
 
-/*文件重命名*/
+/* 文件重命名 */
 
 public void rename(String oldName, String newName)
 
 public void rename(GridFSDBFile file, String newName)
 
-/*删除文件*/
+/* 删除文件 */
 
 public void remove(String filename)
 
@@ -69,7 +69,7 @@ public void remove(DBObject query)
 与BuguDao中的方法类似，上面的find方法支持使用形如"level:1"、"level:1,price:-1"这样的字符串进行排序。
 
 此外，BuguFS中还有几个常用的静态常量：
-```
+```JAVA
 public final static String BUCKET = "bucket";  //文件存放空间
 public final static String FILENAME = "filename";  //文件名
 public final static String LENGTH = "length";  //文件大小，以byte为单位
@@ -78,7 +78,7 @@ public final static String UPLOADDATE = "uploadDate";  //上传时间
 对于GridFS中每一个文件（GridFSDBFile），都会有filename、length、uploadDate这三个属性。
 
 一个代码例子如下：
-```
+```JAVA
 import com.bugull.mongo.fs.BuguFS;
 
 BuguFS fs = BuguFSFactory.getInstance().create();
@@ -120,7 +120,7 @@ fs.remove(query);
 
 ## 文件上传类Uploader
 Uploader类有以下几个构造函数：
-```
+```JAVA
 public Uploader(File file, String originalName)  //默认rename = false
 
 public Uploader(File file, String originalName, boolean rename)
@@ -138,9 +138,7 @@ public Uploader(byte[] data, String originalName, boolean rename)
 这里，以一个简单的新闻系统为例。
 
 发布一篇新闻的时候，同时上传新闻的附件（比如.doc文件），那么，在Struts2的Action中，代码这样写：
-```
-import com.bugull.mongo.fs.Uploader;
-...
+```JAVA
 public class CreateNewsAction extends ActionSupport{
 
     private File file;
@@ -161,7 +159,7 @@ public class CreateNewsAction extends ActionSupport{
 上面的代码中，因为rename = true，因此，uploader.getFilename()，返回的是，文件经过保存以后，系统自动生成的文件名（含扩展名），格式如：581b4a28-9b5a-4c7c-8a14-6b8695852ba5.doc。news实体中attachment值，就是这个字符串。
 
 如果是使用SpringMVC，那么Controller的代码示例如下：
-```
+```JAVA
 @Controller    
 public class FileUploadController {
 
@@ -177,14 +175,14 @@ public class FileUploadController {
 }
 ```
 如果需要把文件上传到指定的bucket中，或者要设置文件块的大小，代码可以这样写：
-```
+```JAVA
 Uploader uploader = new Uploader(file, originalName);  //不重命名，使用原文件名
 uploader.setBucket("attach");  //相应的Collection为：attach.files 和 attach.chunks
 uploader.setChunkSize(64L * 1024L);  //64K
 uploader.save();
 ```
 还可以为上传的文件设置其它属性。例如，设置文件的作者：
-```
+```JAVA
 Uploader uploader = new Uploader(file, fileFileName, true);
 uploader.setAttribute("author", "Frank");
 uploader.save();
@@ -196,10 +194,7 @@ uploader.save();
 图片上传的时候，可以自动给图片加上水印。可以是图片水印，也可以是文字水印。
 
 上传图片的时候，给其加上图片水印的代码如下：
-```
-import com.bugull.mongo.fs.Watermark;
-import com.bugull.mongo.fs.ImageUploader;
-...
+```JAVA
 public class CreateProductAction extends ActionSupport{
 
     private File img;
@@ -223,14 +218,14 @@ public class CreateProductAction extends ActionSupport{
 watermark.setImagePath(imagePath)设置水印文件的路径，该路径是操作系统的绝对路径。
 
 还可以给图片加上文字水印，代码示例如下：
-```
+```JAVA
 ImageUploader uploader = new ImageUploader(file, fileFileName, true);
 Watermark watermark = new Watermark();
 watermark.setText("www.mongodb.com");
 uploader.save(watermark);
 ```
 Watermark类还有许多其它参数，它们的定义和初始值如下，这些属性值都可以通过watermark.setXXX()来进行设置：
-```
+```JAVA
 public final static int CENTER = 1;
 public final static int BOTTOM_RIGHT = 2;
     
@@ -248,9 +243,7 @@ private int bottom = 20;
 ```
 ### 图片压缩
 图片上传的时候，经常还需要将该图片压缩、保存成若干份，代码例子如下：
-```
-import com.bugull.mongo.fs.ImageUploader;
-...
+```JAVA
 public class CreateProductAction extends ActionSupport{
 
     private File img;
@@ -274,7 +267,7 @@ public void compress(String dimension, int maxWidth, int maxHeight) 方法中，
 
 ### 获取图片尺寸
 通过ImageUploader上传的图片，经过保存后，还可以取得图片的宽度和高度，代码示例如下：
-```
+```JAVA
 ImageUploader uploader = new ImageUploader(file, fileFileName, true);
 uploader.save();
 int[] size = uploader.getSize();
@@ -284,7 +277,7 @@ int height = size[1];  //高度
 ## 通过HTTP获取文件
 ### UploadedFileServlet
 如果你是在Web项目中使用BuguMongo，那么，保存到GridFS中的文件，可以通过UploadedFileServlet来获取，在web.xml中配置如下：
-```
+```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
     <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
@@ -333,7 +326,7 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 
 ### 文件访问保护
 前面配置的Servlet，可以通过它访问任何bucket中的文件。你可以把它配置成只允许访问某个bucket，或者禁止访问某个bucket。如，只允许通过该Servlet访问images这个bucket中的文件：
-```
+```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
     <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
@@ -344,7 +337,7 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 </servlet>
 ```
 如，禁止通过该Servlet访问personal这个bucket中的文件：
-```
+```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
     <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
@@ -357,7 +350,7 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 同一个UploadedFileServlet中，allowBucket、forbidBucket这2个参数，只能使用1个，不支持2个同时使用。
 
 对于需要保护的文件，可能你还希望通过密码才能访问。你可以对该Servlet设置password属性，通过该Servlet访问文件的时候，必须提供相符合的密码。如：
-```
+```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
     <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
@@ -381,7 +374,7 @@ UploadedFileServlet有2个特点：
 
 ### AccessRestrictedServlet
 该类扩展自UploadedFileServlet，用于限制对某些资源文件的并发访问数量。例如：
-```
+```XML
 <servlet>
     <servlet-name>AccessRistrictedServlet</servlet-name>
     <servlet-class>com.bugull.mongo.fs.AccessRistrictedServlet</servlet-class>
@@ -408,7 +401,7 @@ UploadedFileServlet有2个特点：
 如果不配置redirectTo参数，则访问请求不会被跳转，而是会进入等待队列。
 
 如果你的应用中只有一个AccessRistrictedServlet，那么resourceName可以不配置，其默认值为bugu。resourceName的作用是：你可以通过它来获取当前还剩下多少个空闲的访问名额，以及等待队列中有多少个元素。如：
-```
+```JAVA
 AccessCount ac = AccessCount.getInstance();
 int available = ac.getAvailablePermits("videos");  //如果没有配置resourceName，则为ac.getCount("bugu");
 int waiting = ac.getQueueLength("videos");
