@@ -8,7 +8,7 @@ bugu-mongo是基于微内核（Microkernel）架构的，其核心是bugu-mongo-
 
 EntityListener是一个接口，其定义如下：
 
-```
+```JAVA
 public interface EntityListener {
     
     /**
@@ -32,7 +32,7 @@ public interface EntityListener {
 }
 ```
 监听器中的方法，是异步执行的，不会影响BuguDao的CRUD操作。bugu-mongo框架内有一个线程池，所有的监听器程序，都在这个线程池内执行。线程池的大小，默认是CPU个数*2 + 1。如果你要修改这个线程池的大小，请在BuguFramework建立数据库连接之前进行。如下：
-```
+```JAVA
 BuguFramework framework = BuguFramework.getInstance();
 framework.setThreadPoolSize(30);
         
@@ -48,7 +48,7 @@ conn.connect();
 假设对于Foo实体，有对象被删除的时候，我们都需要在日志中记录下来。
 
 步骤一：实现一个监听器
-```
+```JAVA
 public class MyFooListener implements EntityListener {
 
     @Override
@@ -70,7 +70,7 @@ public class MyFooListener implements EntityListener {
 ```
 
 步骤二：往FooDao中添加监听器
-```
+```JAVA
 public class FooDao extends BuguDao<Foo> {
     
     public FooDao(){
