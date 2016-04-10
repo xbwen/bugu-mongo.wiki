@@ -3,7 +3,7 @@
 ### BuguDao构造函数
 
 你需要编写自己的Dao，如FooDao，来操作Foo相关的数据。FooDao需要继承自BuguDao，并且，在FooDao的构造函数中，需要传递Foo.class，如下：
-```
+```JAVA
 public class FooDao extends BuguDao<Foo> {
     public FooDao(){
         super(Foo.class);
@@ -12,7 +12,7 @@ public class FooDao extends BuguDao<Foo> {
 ```
 ### 插入
 BuguDao中有如下方法可用于插入数据：
-```
+```JAVA
 public WriteResult insert(T t)
 
 public WriteResult insert(List<T> list)  //批量插入
@@ -22,7 +22,7 @@ public WriteResult save(T t)  //如果t中没有ID值，则为插入，若有ID�
 其中，当使用save(obj)方法时，如果obj中的id值为null，则实际执行插入操作；如果obj中的id值不为null，则实际执行修改操作。（@Id的type=IdType.USER_DEFINE的情况除外）
 
 例：
-```
+```JAVA
 Foo foo = new Foo();
 foo.setName("Frank");
 foo.setLevel(10);
@@ -32,7 +32,7 @@ dao.save(foo);
 String id = foo.getId();  //保存至数据库后，foo中有id值了
 ```
 ### 删除
-```
+```JAVA
 public void drop()  //删除整个Collection
 
 public WriteResult remove(T t)
@@ -48,18 +48,18 @@ public WriteResult remove(BuguQuery query)  //按条件删除
 
 ### 修改
 对于修改过的对象，可以调用如下方法进行保存：
-```
+```JAVA
 public WriteResult save(T t)
 ```
 
 ### 更新
 mongoDB提供了大量的对数据记录进行直接更新的方法，这些方法实在太多了，而且还在不断增加，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
-```
+```JAVA
 FooDao dao = new FooDao();
 BuguUpdater updater = dao.update();
 ```
 我们看看BuguUpdater类中有哪些方法：
-```
+```JAVA
 /* 设置更新属性 */
 
 public BuguUpdater<T> set(String key, Object value)
@@ -105,11 +105,11 @@ public WriteResult execute(BuguQuery query)  //更新某些符合查询条件的
 public WriteResult execute()  //更新全部记录
 ```
 BuguUpdager支持连缀的书写形式，例如：
-```
+```JAVA
 dao.update().set("name", "Franky).inc("level", 1).execute(foo);  //把foo的name改成为Franky，并且把level值增加1
 ```
 BuguUpdater有4个不同的execute方法，可以用于更新某一条记录、某些符合查询条件的记录、或者全部记录。例如：
-```
+```JAVA
 dao.update().inc("level", 1).execute();  //把所有记录的level值增加1
 
 Foo foo = ...
@@ -118,7 +118,7 @@ dao.update().inc("level", 1).execute(foo);  //只把foo对象的level值增加1
 
 ### 基本查询
 BuguDao类中提供了一些基本的查询方法，如下：
-```
+```JAVA
 /* 查询一个 */
 
 public T findOne(String id)
@@ -153,7 +153,7 @@ public List distinct(String key)
 ```
 ### 高级查询
 更高级的查询需要用到BuguQuery类。先看看BuguQuery类中有些什么方法：
-```
+```JAVA
 /*生成查询条件*/
 
 public BuguQuery<T> is(String key, Object value)
@@ -194,16 +194,6 @@ public BuguQuery<T> or(BuguQuery... qs)
 
 public BuguQuery<T> and(BuguQuery... qs)
 
-/*地理空间数据查询*/
-
-public BuguQuery<T> near(String key, double x, double y)
-
-public BuguQuery<T> near(String key, double x, double y, double maxDistance)
-
-public BuguQuery<T> withinCenter(String key, double x, double y, double radius)
-
-public BuguQuery<T> withinBox(String key, double x1, double y1, double x2, double y2)
-
 /*设置查询参数*/
 
 public BuguQuery<T> slice(String key, long num)
@@ -232,7 +222,7 @@ public List distinct(String key)
 ```
 ### 创建BuguQuery
 通过调用BuguDao中的query()方法，就可以创建一个BuguQuery对象：
-```
+```JAVA
 public class FooDao extends BuguDao<Foo> {
     public FooDao(){
         super(Foo.class);
@@ -246,15 +236,15 @@ BuguQuery<Foo> q = dao.query();
 ```
 ### 用BuguQuery实现查询
 支持连缀书写形式:
-```
+```JAVA
 List<Foo> list = dao.query().greaterThan("level", 10).notEquals("name", "Frank").results();
 ```
 支持分页:
-```
+```JAVA
 List<Foo> list = dao.query().greaterThan("level", 10).notEquals("name", "Frank").pageNumber(1).pageSize(20).results();
 ```
 支持指定返回、不返回某些字段:
-```
+```JAVA
 //只返回id、name、level这三个字段
 BuguQuery query1 = dao.query().greaterThan("level", 10).returnFields("name", "level") ;
 
@@ -262,13 +252,13 @@ BuguQuery query1 = dao.query().greaterThan("level", 10).returnFields("name", "le
 BuguQuery query2 = dao.query().greaterThan("level", 10).notReturnFields("detail", "comments");  
 ```
 支持Entity对象作为查询条件:
-```
+```JAVA
 FatherDao fDao = new FatherDao();
 FatherFoo father = fDao.query().is("id", "4dcb4d1d3febc6503e4e5933").result();
 Foo foo = dao.query().is("father", father).result();  //用FatherFoo对象作为查询条件
 ```
 支持字符串形式的排序:
-```
+```JAVA
 List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timestamp: -1}").results();
 ```
 
@@ -282,12 +272,12 @@ List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timesta
 4、使用DAO操作MongoDB时，应该使用数据库的字段名称，而不是Java的属性名称。
 
 比如：
-```
+```JAVA
 @Property(name="total_score")
 private int totalScore;
 ```
 那么，操作数据库的时候，应该是：
-```
+```JAVA
 list = dao.query().is("total_score", 1000).results();    //注意：不是totalScore
 ```
 一种较好的习惯是：尽量不设置@Property、@Embed、@EmbedList、@Ref、@RefList等注解的name属性，使得数据库的字段名称，与Java的属性名称，保持一致。
