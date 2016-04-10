@@ -79,8 +79,6 @@ public final static String UPLOADDATE = "uploadDate";  //上传时间
 
 一个代码例子如下：
 ```JAVA
-import com.bugull.mongo.fs.BuguFS;
-
 BuguFS fs = BuguFSFactory.getInstance().create();
 
 //保存
