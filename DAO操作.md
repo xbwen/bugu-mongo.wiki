@@ -261,15 +261,14 @@ Foo foo = dao.query().is("father", father).result();  //用FatherFoo对象作为
 ```JAVA
 List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timestamp: -1}").results();
 ```
+关于排序的详细说明，请[参考这里](https://github.com/xbwen/bugu-mongo/wiki/%E5%85%B6%E5%AE%83......)。
 
 ### 注意事项
 1、对于数组、List、Set，在MongoDB中都被保存成数组，可以用push、pull等方法对其进行操作。
 
-2、bugu-mongo支持用字符串来表示排序规则。对于其书写方法，请[参考这里](https://github.com/xbwen/bugu-mongo/wiki/%E5%AF%B9%E8%B1%A1-%E6%96%87%E6%A1%A3%E6%98%A0%E5%B0%84#%E6%8E%92%E5%BA%8F%E5%AD%97%E7%AC%A6%E4%B8%B2)。
+2、对数据库的更新操作，都有一个返回值WriteResult，代表了操作的结果。 
 
-3、对数据库的更新操作，都有一个返回值WriteResult，代表了操作的结果。 
-
-4、使用DAO操作MongoDB时，应该使用数据库的字段名称，而不是Java的属性名称。
+3、使用DAO操作MongoDB时，应该使用数据库的字段名称，而不是Java的属性名称。
 
 比如：
 ```JAVA
