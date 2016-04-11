@@ -190,6 +190,7 @@ public BuguQuery<T> regex(String key, String regex)
 
 public BuguQuery<T> where(String whereStr)
 
+/* 多个查询条件的AND、OR */
 public BuguQuery<T> or(BuguQuery... qs)
 
 public BuguQuery<T> and(BuguQuery... qs)
@@ -256,6 +257,12 @@ BuguQuery query2 = dao.query().greaterThan("level", 10).notReturnFields("detail"
 FatherDao fDao = new FatherDao();
 FatherFoo father = fDao.query().is("id", "4dcb4d1d3febc6503e4e5933").result();
 Foo foo = dao.query().is("father", father).result();  //用FatherFoo对象作为查询条件
+```
+支持多个查询条件的AND、OR：
+```JAVA
+BuguQuery<Foo> q1 = dao.query().is("name", "Frank");
+BuguQuery<Foo> q2 = dao.query().is("name", "Tom");
+List<Foo> list = dao.query().or(q1, q2).results();
 ```
 支持字符串形式的排序:
 ```JAVA
