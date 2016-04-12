@@ -192,9 +192,9 @@ public BuguQuery<T> where(String whereStr)
 
 /* 多个查询条件的AND、OR */
 
-public BuguQuery<T> or(BuguQuery... qs)
+public BuguQuery<T> or(BuguQuery... querys)
 
-public BuguQuery<T> and(BuguQuery... qs)
+public BuguQuery<T> and(BuguQuery... querys)
 
 /* 设置查询参数 */
 
