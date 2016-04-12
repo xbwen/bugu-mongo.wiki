@@ -199,7 +199,7 @@ for(DBObject dbo : it){
 ```
 
 ### ExpressionBuilder
-为了方便编写聚合代码，bugu-mongo提供了ExpressionBuilder工具类，用于创建不同的expression表达式。最常用的2个是BooleanBuilder和CondBuilder。
+为了方便编写聚合代码，bugu-mongo提供了ExpressionBuilder工具类，用于创建不同的expression表达式。最常用的2个是BoolBuilder和CondBuilder。
 
 例如，我们需要把图书的价格进行阶梯统计，1-10为一个阶梯，10-20为一个阶梯，20-30为一个阶梯，然后计算出每个阶梯的图书数量：
 ```JAVA
