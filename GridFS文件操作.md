@@ -39,7 +39,6 @@ public String save(byte[] data, String filename)
 public String save(byte[] data, String filename, Map<String, Object> params)
 
 /* 获取一个文件 */
-
 public GridFSDBFile findOneById(String id)
 
 public GridFSDBFile findOne(String filename)
@@ -47,7 +46,6 @@ public GridFSDBFile findOne(String filename)
 public GridFSDBFile findOne(DBObject query)
 
 /* 获取文件列表 */
-
 public List<GridFSDBFile> find(DBObject query)
 
 public List<GridFSDBFile> find(DBObject query, int pageNum, int pageSize)
