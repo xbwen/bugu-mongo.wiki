@@ -22,23 +22,25 @@ BuguFS fs = BuguFSFactory.getInstance().create();
 ### BuguFS操作文件
 BuguFS提供了如下操作：
 ```JAVA
-/* 保存 */
+/* 保存文件。*/
+/* 返回的是MongoDB生成的Id */
+public String save(File file)
 
-public void save(File file)
+public String save(File file, String filename)
 
-public void save(File file, String filename)
+public String save(File file, String filename, Map<String, Object> params)
 
-public void save(File file, String filename, Map<String, Object> params)
+public String save(InputStream is, String filename)
 
-public void save(InputStream is, String filename)
+public String save(InputStream is, String filename, Map<String, Object> params)
 
-public void save(InputStream is, String filename, Map<String, Object> params)
+public String save(byte[] data, String filename)
 
-public void save(byte[] data, String filename)
-
-public void save(byte[] data, String filename, Map<String, Object> params)
+public String save(byte[] data, String filename, Map<String, Object> params)
 
 /* 获取一个文件 */
+
+public GridFSDBFile findOneById(String id)
 
 public GridFSDBFile findOne(String filename)
 
@@ -55,18 +57,20 @@ public List<GridFSDBFile> find(DBObject query, String orderBy)
 public List<GridFSDBFile> find(DBObject query, String orderBy, int pageNum, int pageSize)
 
 /* 文件重命名 */
+public void renameById(String id, String newName)
 
 public void rename(String oldName, String newName)
 
 public void rename(GridFSDBFile file, String newName)
 
 /* 删除文件 */
+public void removeById(String id)
 
 public void remove(String filename)
 
 public void remove(DBObject query)
 ```
-与BuguDao中的方法类似，上面的find方法支持使用形如"level:1"、"level:1,price:-1"这样的字符串进行排序。
+与BuguDao中的方法类似，上面的find方法支持使用形如"{level:1}"、"{level:1,price:-1}"这样的字符串进行排序。
 
 此外，BuguFS中还有几个常用的静态常量：
 ```JAVA
@@ -184,6 +188,10 @@ uploader.save();
 Uploader uploader = new Uploader(file, fileFileName, true);
 uploader.setAttribute("author", "Frank");
 uploader.save();
+```
+文件保存到GridFS后，MongoDB会自动给每个文件生成一个"_id"，如果你需要这个ID值，如下：
+```
+String fileID = uploader.save();
 ```
 ## 图片文件的上传ImageUploader
 图片上传使用类ImageUploader，它继承自Uploader，除了具备上面讲的Uploader的功能以外，ImageUploader还能实现图片加水印、图片压缩。
