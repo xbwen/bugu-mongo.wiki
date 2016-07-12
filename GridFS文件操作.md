@@ -380,8 +380,8 @@ UploadedFileServlet有2个特点：
 该类扩展自UploadedFileServlet，用于限制对某些资源文件的并发访问数量。例如：
 ```XML
 <servlet>
-    <servlet-name>AccessRistrictedServlet</servlet-name>
-    <servlet-class>com.bugull.mongo.fs.AccessRistrictedServlet</servlet-class>
+    <servlet-name>AccessRestrictedServlet</servlet-name>
+    <servlet-class>com.bugull.mongo.fs.AccessRestrictedServlet</servlet-class>
     <init-param>
         <param-name>allowBucket</param-name>
         <param-value>videos</param-value>
@@ -404,9 +404,9 @@ UploadedFileServlet有2个特点：
 
 如果不配置redirectTo参数，则访问请求不会被跳转，而是会进入等待队列。
 
-如果你的应用中只有一个AccessRistrictedServlet，那么resourceName可以不配置，其默认值为bugu。resourceName的作用是：你可以通过它来获取当前还剩下多少个空闲的访问名额，以及等待队列中有多少个元素。如：
+如果你的应用中只有一个AccessRestrictedServlet，那么resourceName可以不配置，其默认值为bugu。resourceName的作用是：你可以通过它来获取当前还剩下多少个空闲的访问名额，以及等待队列中有多少个元素。如：
 ```JAVA
 AccessCount ac = AccessCount.getInstance();
-int available = ac.getAvailablePermits("videos");  //如果没有配置resourceName，则为ac.getCount("bugu");
+int available = ac.getAvailablePermits("videos");  //如果没有配置resourceName，则为ac.getAvailablePermits("bugu");
 int waiting = ac.getQueueLength("videos");
 ```
