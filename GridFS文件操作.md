@@ -370,6 +370,21 @@ http://www.domain.com/UploadedFile/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.mp4?pass
 ```
 其中，xxxxxx是密码abcd经过MD5加密后的字符串。
 
+### 文件的Content-MD5
+
+对于一些大文件，为了校验传输的过程中是否出错，经常需要返回文件内容的Content-MD5。默认情况下，UploadedFileServlet是不计算Content-MD5的，可以通过如下方式启用它：
+
+```XML
+<servlet>
+    <servlet-name>UploadedFile</servlet-name>
+    <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
+    <init-param>
+        <param-name>contentMD5</param-name>
+        <param-value>true</param-value>
+    </init-param>
+</servlet>
+```
+
 UploadedFileServlet有2个特点：
 
 （1）对于"jpg", "jpeg", "png", "gif", "bmp"等格式的图片文件，通过该Servlet获取，浏览器能对它进行缓存。其它类型的文件，则不会进行缓存。
