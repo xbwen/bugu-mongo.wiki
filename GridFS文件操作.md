@@ -1,9 +1,9 @@
 ## BuguFS类
-BuguMongo通过BuguFS类来操作GridFS文件系统，能够实现对文件的保存、获取、删除、重命名、移动等操作。
+bugu-mongo通过BuguFS类来操作GridFS文件系统，能够实现对文件的保存、获取、删除、重命名、移动等操作。
 
 ### 创建BuguFS对象
 
-BuguMongo框架提供了工厂类BuguFSFactory，用于创建BuguFS对象：
+bugu-mongo框架提供了工厂类BuguFSFactory，用于创建BuguFS对象：
 ```JAVA
 public BuguFS create()
 
@@ -110,7 +110,7 @@ List<GridFSDBFile> list = fs.find(query);
 fs.remove(filename);
 fs.remove(query);
 ```
-除了BuguFS外，BuguMongo还提供了另外几个辅助类，来简化GridFS文件的上传和获取，而且功能更加强大。这几个类分别是：
+除了BuguFS外，bugu-mongo还提供了另外几个辅助类，来简化GridFS文件的上传和获取，而且功能更加强大。这几个类分别是：
 
 上传：Uploader、ImageUploader、Watermark。
 
@@ -280,7 +280,7 @@ int height = size[1];  //高度
 ```
 ## 通过HTTP获取文件
 ### UploadedFileServlet
-如果你是在Web项目中使用BuguMongo，那么，保存到GridFS中的文件，可以通过UploadedFileServlet来获取，在web.xml中配置如下：
+如果你是在Web项目中使用bugu-mongo，那么，保存到GridFS中的文件，可以通过UploadedFileServlet来获取，在web.xml中配置如下：
 ```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
