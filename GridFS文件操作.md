@@ -230,20 +230,20 @@ uploader.save(watermark);
 ```
 Watermark类还有许多其它参数，它们的定义和初始值如下，这些属性值都可以通过watermark.setXXX()来进行设置：
 ```JAVA
-public final static int CENTER = 1;
-public final static int BOTTOM_RIGHT = 2;
+public final static int CENTER = 1;  //水印位于图片中央
+public final static int BOTTOM_RIGHT = 2;  //水印位于图片右下角
     
-private String imagePath;
-private String text;
+private String imagePath;  //水印图片的绝对路径
+private String text;  //水印文本内容
     
-private String fontName = "宋体";
-private int fontStyle = Font.PLAIN;
-private Color color = Color.GRAY;
-private int fontSize = 30;
-private float alpha = 0.5f;
-private int align = CENTER;
-private int right = 20;
-private int bottom = 20;
+private String fontName = "宋体";  //字体
+private int fontStyle = Font.PLAIN;  //文本样式
+private Color color = Color.GRAY;  //文本颜色
+private int fontSize = 30;  //字号
+private float alpha = 0.5f;  //透明度
+private int align = CENTER;  //水印位置
+private int right = 20;  //水印与最右侧的距离（如果位于右下角）
+private int bottom = 20;  //水印与最底部的距离（如果位于右下角）
 ```
 ### 图片压缩
 图片上传的时候，经常还需要将该图片压缩、保存成若干份，代码例子如下：
