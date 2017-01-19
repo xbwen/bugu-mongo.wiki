@@ -242,8 +242,8 @@ private Color color = Color.GRAY;  //文本颜色
 private int fontSize = 30;  //字号
 private float alpha = 0.5f;  //透明度
 private int align = CENTER;  //水印位置
-private int right = 20;  //水印与最右侧的距离（如果位于右下角）
-private int bottom = 20;  //水印与最底部的距离（如果位于右下角）
+private int right = 20;  //水印右侧边距（如果位于右下角）
+private int bottom = 20;  //水印底部边距（如果位于右下角）
 ```
 ### 图片压缩
 图片上传的时候，经常还需要将该图片压缩、保存成若干份，代码例子如下：
