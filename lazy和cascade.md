@@ -172,7 +172,3 @@ fetchCascade()方法可以一次关联取出多个@Ref、@RefList属性，如下
 ```JAVA
 BuguMapper.fetchCascade(list, "father", "children");
 ```
-fetchCascade()方法还支持多级关联，可以一级一级往下取，例如：
-```JAVA
-BuguMapper.fetchCascade(list, "father.father");
-```
