@@ -106,14 +106,14 @@ public WriteResult execute()  //更新全部记录
 ```
 BuguUpdager支持连缀的书写形式，例如：
 ```JAVA
-dao.update().set("name", "Franky).inc("level", 1).execute(foo);  //把foo的name改成为Franky，并且把level值增加1
+dao.update().set("name", "Franky").inc("level", 1).execute(foo);  //把foo的name改成为Franky，并且把level值增加1
 ```
 BuguUpdater有4个不同的execute方法，可以用于更新某一条记录、某些符合查询条件的记录、或者全部记录。例如：
 ```JAVA
 dao.update().inc("level", 1).execute();  //把所有记录的level值增加1
 
 Foo foo = ...
-dao.update().inc("level", 1).execute(foo);  //只把foo对象的level值增加1
+dao.update().inc("level", -1).execute(foo);  //把foo对象的level值减1
 ```
 
 ### 基本查询
