@@ -53,7 +53,7 @@ public WriteResult save(T t)
 ```
 
 ### 更新
-mongoDB提供了大量的对数据记录进行直接更新的方法，这些方法实在太多了，而且还在不断增加，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
+mongoDB提供了大量的对数据记录进行直接更新的方法，这些方法实在太多了，因此bugu-mongo把这些方法集中到了一个类BuguUpdater中：
 ```JAVA
 FooDao dao = new FooDao();
 BuguUpdater updater = dao.update();
