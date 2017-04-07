@@ -232,11 +232,12 @@ Watermark类还有许多其它参数，它们的定义和初始值如下，这�
 ```JAVA
 public final static int CENTER = 1;  //水印位于图片中央
 public final static int BOTTOM_RIGHT = 2;  //水印位于图片右下角
+public final static int BOTTOM_LEFT = 3;  //水印位于图片左下角
     
 private String imagePath;  //水印图片的绝对路径
 private String text;  //水印文本内容
     
-private String fontName = "宋体";  //字体
+private String fontName = "Arial";  //字体
 private int fontStyle = Font.PLAIN;  //文本样式
 private Color color = Color.GRAY;  //文本颜色
 private int fontSize = 30;  //字号
