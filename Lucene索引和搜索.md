@@ -1,8 +1,8 @@
 bugu-mongo集成了Lucene的功能。当往MongoDB中新增一个Document时，能自动为该Document建立Lucene索引。相应的，当MongoDB中的Document被修改、删除时，对应的Lucene索引也会修改、删除。
 
-另外，BuguMongo还提供了对Lucene搜索的支持。根据Lucene索引进行搜索的时候，搜索结果能自动转换成对应的Entity对象。
+另外，bugu-mongo还提供了对Lucene搜索的支持。根据Lucene索引进行搜索的时候，搜索结果能自动转换成对应的Entity对象。
 
-在Lucene集成方面，BuguMongo提供了：
+在Lucene集成方面，bugu-mongo提供了：
 
 9个注解：@IndexProperty、@IndexEmbed、@IndexEmbedList、@IndexRef、@IndexRefList、@IndexRefBy、@IndexEmbedBy、@IndexFilter、@BoostSwitch
 
@@ -24,7 +24,7 @@ index.open();
 ```JAVA
 index.close();
 ```
-与BuguConnection一样，你也可以把BuguIndex看作是配置文件，它也是一个单例模式，bugu-mongo框架中Lucene相关的组件，会自动使用BuguIndex的实例。
+BuguIndex是一个单例模式，bugu-mongo框架中Lucene相关的组件，会自动使用BuguIndex的实例。
 
 上述代码中，各个方法的含义都很直观。其中：
 
@@ -195,7 +195,7 @@ unfit——float型，表示不满足比较条件时该Document的boost值，缺
 在一个Entity类上只能有一个@BoostSwitch注解。
 
 ## 步骤四：搜索
-通过上面的设置，BuguMongo能够实现Entity和Lucene索引之间的自动同步，你只要实现搜索就行了。最基本的搜索的例子如下：
+通过上面的设置，bugu-mongo能够实现Entity和Lucene索引之间的自动同步，你只要实现搜索就行了。最基本的搜索的例子如下：
 ```JAVA
 Query query = BuguParser.parse("introduce", "谷歌");
 BuguSearcher<Foo> searcher = new BuguSearcher(Foo.class);
@@ -292,7 +292,7 @@ public static Query parse(String field, boolean value)
 public static Query parse(String field, char value)
 ```
 ## 辅助工具：重建索引
-在某些情况下，由于特殊的原因，Lucene索引文件没有与MongoDB中的记录一一对应，比如，用shell命令往MongoDB中添加或修改了数据，这时，需要对MongoDB中的文档重新建立Lucene索引。BuguMongo提供了一个类IndexRebuilder来实现该功能。代码例子如下：
+在某些情况下，由于特殊的原因，Lucene索引文件没有与MongoDB中的记录一一对应，比如，用shell命令往MongoDB中添加或修改了数据，这时，需要对MongoDB中的文档重新建立Lucene索引。bugu-mongo提供了一个类IndexRebuilder来实现该功能。代码例子如下：
 ```JAVA
 IndexRebuilder r1 = new IndexRebuilder(Foo.class);
 r1.rebuild();
@@ -304,7 +304,7 @@ r2.rebuild();
 参数batchSize表示IndexRebuilder每次从MongoDB中取多少条数据进行索引，默认值为100。
 
 ## 辅助工具：高亮显示
-对搜索结果中的关键词进行高亮显示，是一个经常用到的功能。BuguMongo中提供了一个类BuguHighlighter来实现该功能。代码例子如下：
+对搜索结果中的关键词进行高亮显示，是一个经常用到的功能。bugu-mongo中提供了一个类BuguHighlighter来实现该功能。代码例子如下：
 ```JAVA
 Query query = BuguParser.parse("introduce", "谷歌");
 BuguSearcher<Foo> searcher = new BuguSearcher(Foo.class);
