@@ -1,6 +1,6 @@
 bugu-mongo是基于微内核（Microkernel）架构的，其核心是bugu-mongo-core模块，可以在这个核心模块上进行扩展。
 
-实际上，bugu-mongo-fs模块和bugu-mongo-lucene模块，都是基于core模块的扩展。
+实际上，bugu-mongo-cache、bugu-mongo-fs、bugu-mongo-lucene等模块，都是基于core模块的扩展。
 
 ### 原理
 
