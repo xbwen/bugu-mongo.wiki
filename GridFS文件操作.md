@@ -385,8 +385,10 @@ http://www.domain.com/UploadedFile/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.mp4?pass
     </init-param>
 </servlet>
 ```
+如果没有必要，请勿启用文件的MD5，因为它需要大量的CPU运算。
 
-UploadedFileServlet有2个特点：
+### 其它特性
+UploadedFileServlet还有如下特性：
 
 （1）对于"jpg", "jpeg", "png", "gif", "bmp"等格式的图片文件，通过该Servlet获取，浏览器能对它进行缓存。其它类型的文件，则不会进行缓存。
 
