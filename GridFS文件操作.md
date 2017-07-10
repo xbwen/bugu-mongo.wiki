@@ -12,6 +12,8 @@ public BuguFS create(String bucket)
 public BuguFS create(long chunkSize)
 
 public BuguFS create(String bucket, long chunkSize)
+
+public BuguFS create(String connection, String bucket, long chunkSize)
 ```
 例如：
 ```JAVA
@@ -110,9 +112,11 @@ List<GridFSDBFile> list = fs.find(query);
 fs.remove(filename);
 fs.remove(query);
 ```
+### 辅助类
+
 除了BuguFS外，bugu-mongo还提供了另外几个辅助类，来简化GridFS文件的上传和获取，而且功能更加强大。这几个类分别是：
 
-上传：Uploader、ImageUploader、Watermark。
+上传：Uploader、ImageUploader、Watermark
 
 读取：UploadedFileServlet、AccessRestrictedServlet
 
@@ -185,6 +189,12 @@ uploader.save();
 ```JAVA
 Uploader uploader = new Uploader(file, fileFileName, true);
 uploader.setAttribute("author", "Frank");
+uploader.save();
+```
+可以把文件保存到不同的数据库中，只要指定数据库连接即可：
+```
+Uploader uploader = new Uploader(file, fileFileName, true);
+uploader.setConnection("conn_2");
 uploader.save();
 ```
 文件保存到GridFS后，MongoDB会自动给每个文件生成一个"_id"，如果你需要这个ID值，如下：
@@ -385,7 +395,26 @@ http://www.domain.com/UploadedFile/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.mp4?pass
     </init-param>
 </servlet>
 ```
-如果没有必要，请勿启用文件的MD5，因为它需要大量的CPU运算。
+注意：如果没有必要，请勿启用文件的MD5，因为它需要大量的CPU运算。
+
+### 指定数据库连接
+
+在实际的项目中，经常会使用一个独立的MongoDB数据库，专门用于存放文件，而不是和业务数据混在一起。
+
+保存（上传）的时候，使用前面的Uploader类，通过setConnection("conn_2")方法指定数据库连接。
+
+获取文件的时候，在Servlet配置中指定数据库连接即可：
+
+```XML
+<servlet>
+    <servlet-name>UploadedFile</servlet-name>
+    <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
+    <init-param>
+        <param-name>connection</param-name>
+        <param-value>conn_2</param-value>
+    </init-param>
+</servlet>
+```
 
 ### 其它特性
 UploadedFileServlet还有如下特性：
