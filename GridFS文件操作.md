@@ -192,13 +192,13 @@ uploader.setAttribute("author", "Frank");
 uploader.save();
 ```
 可以把文件保存到不同的数据库中，只要指定数据库连接即可：
-```
+```JAVA
 Uploader uploader = new Uploader(file, fileFileName, true);
 uploader.setConnection("conn_2");
 uploader.save();
 ```
 文件保存到GridFS后，MongoDB会自动给每个文件生成一个"_id"，如果你需要这个ID值，如下：
-```
+```JAVA
 String fileID = uploader.save();
 ```
 ## 图片文件的上传ImageUploader
