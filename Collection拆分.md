@@ -63,3 +63,6 @@ for(Friend f : list){
     System.out.println("province: " + f.getProvince());
 }
 ```
+
+### 说明
+分表的时候，BuguDao内部使用了ThreadLocal，以解决不同的线程操作不同的表的情况，因此，BuguDao是线程安全的。
