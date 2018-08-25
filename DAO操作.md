@@ -270,10 +270,18 @@ List<Foo> list = dao.query().or(q1, q2).results();
 ```
 支持字符串形式的排序:
 ```JAVA
-List<Foo> list = dao.query().in("name", "Frank", "John").sort("{level:1, timestamp: -1}").results();
+List<Foo> list = dao.query().in("name", "Frank", "John")
+    .sort("{level:1, timestamp: -1}")
+    .results();
 ```
 关于排序的详细说明，请[参考这里](https://github.com/xbwen/bugu-mongo/wiki/%E5%85%B6%E5%AE%83......)。
 
+如果是单个条件的排序，可以使用sortAsc()或sortDesc()：
+```JAVA
+List<Foo> list = dao.query().is("gender", "Male")
+    .sortDesc("age")  //按年龄倒序
+    .results();
+```
 ### 注意事项
 1、对于数组、List、Set，在MongoDB中都被保存成数组，可以用push、pull等方法对其进行操作。
 
