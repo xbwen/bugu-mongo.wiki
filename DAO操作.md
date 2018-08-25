@@ -119,10 +119,6 @@ dao.update().inc("level", 1).execute(query);  //把所有符合query查询条件
 Foo foo = ...
 dao.update().inc("level", -1).execute(foo);  //把单个foo对象的level值减1
 ```
-默认情况下，若需要执行更新的文档不存在，则更新操作不会起作用。在某些应用场合，如果需要执行更新的文档不存在，希望能自动创建这些文档，则可以把upsert设置为true：
-```JAVA
-dao.update().set("gender", "male").set("level", 100).setUpsert(true).execute();
-```
 
 ### 基本查询
 BuguDao类中提供了一些基本的查询方法，如下：
