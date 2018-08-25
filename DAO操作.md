@@ -109,12 +109,19 @@ BuguUpdager支持连缀的书写形式，例如：
 //把foo的name改成为Franky，并且把level值增加1
 dao.update().set("name", "Franky").inc("level", 1).execute(foo);  
 ```
-BuguUpdater有4个不同的execute方法，可以用于更新某一条记录、某些符合查询条件的记录、或者全部记录。例如：
+BuguUpdater有几个不同的execute方法，可以用于更新某一条记录、某些符合查询条件的记录、或者全部记录。例如：
 ```JAVA
-dao.update().inc("level", 1).execute();  //把所有记录的level值增加1
+dao.update().inc("level", 1).execute();  //把所有文档的level值增加1
+
+BuguQuery query = dao.query().is("gender", "male");
+dao.update().inc("level", 1).execute(query);  //把所有符合query查询条件的文档的level值增加1
 
 Foo foo = ...
-dao.update().inc("level", -1).execute(foo);  //把foo对象的level值减1
+dao.update().inc("level", -1).execute(foo);  //把单个foo对象的level值减1
+```
+默认情况下，若需要执行更新的文档不存在，则更新操作不会起作用。在某些应用场合，如果需要执行更新的文档不存在，希望能自动创建这些文档，则可以把upsert设置为true：
+```JAVA
+dao.update().set("gender", "male").set("level", 100).setUpsert(true).execute();
 ```
 
 ### 基本查询
@@ -208,6 +215,10 @@ public BuguQuery<T> returnFields(String... fieldNames)
 public BuguQuery<T> notReturnFields(String... fieldNames)
 
 public BuguQuery<T> sort(String orderBy)
+
+public BuguQuery<T> sortAsc(String key)
+
+public BuguQuery<T> sortDesc(String key)
 
 public BuguQuery<T> pageNumber(int pageNumber)
 
