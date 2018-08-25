@@ -339,48 +339,6 @@ http://www.domain.com/UploadedFile/bucket/images/581b4a28-9b5a-4c7c-8a14-6b86958
 http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.jpg
 ```
 
-### 文件访问保护
-前面配置的Servlet，可以通过它访问任何bucket中的文件。你可以把它配置成只允许访问某个bucket，或者禁止访问某个bucket。如，只允许通过该Servlet访问images这个bucket中的文件：
-```XML
-<servlet>
-    <servlet-name>UploadedFile</servlet-name>
-    <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
-    <init-param>
-        <param-name>allowBucket</param-name>
-        <param-value>images</param-value>
-    </init-param>
-</servlet>
-```
-如，禁止通过该Servlet访问personal这个bucket中的文件：
-```XML
-<servlet>
-    <servlet-name>UploadedFile</servlet-name>
-    <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
-    <init-param>
-        <param-name>forbidBucket</param-name>
-        <param-value>personal</param-value>
-    </init-param>
-</servlet>
-```
-同一个UploadedFileServlet中，allowBucket、forbidBucket这2个参数，只能使用1个，不支持2个同时使用。
-
-对于需要保护的文件，可能你还希望通过密码才能访问。你可以对该Servlet设置password属性，通过该Servlet访问文件的时候，必须提供相符合的密码。如：
-```XML
-<servlet>
-    <servlet-name>UploadedFile</servlet-name>
-    <servlet-class>com.bugull.mongo.fs.UploadedFileServlet</servlet-class>
-    <init-param>
-        <param-name>password</param-name>
-        <param-value>abcd</param-value>
-    </init-param>
-</servlet>
-```
-那么，正确的获取文件的方式是：
-```
-http://www.domain.com/UploadedFile/581b4a28-9b5a-4c7c-8a14-6b8695852ba5.mp4?password=xxxxxx
-```
-其中，xxxxxx是密码abcd经过MD5加密后的字符串。
-
 ### 文件的Content-MD5
 
 对于一些大文件，为了校验传输的过程中是否出错，经常需要返回文件内容的Content-MD5。默认情况下，UploadedFileServlet是不计算Content-MD5的，可以通过如下方式启用它：
