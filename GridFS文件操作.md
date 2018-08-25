@@ -423,7 +423,7 @@ HttpFileGetter和UploadedFileServlet还有如下特性：
 
 （1）对于"jpg", "jpeg", "png", "gif", "bmp"等格式的图片文件，浏览器能对它进行缓存。其它类型的文件，则不会进行缓存。
 
-（2）支持断点续传和多线程下载（通过在HTTP请求中指定Range）。
+（2）支持断点续传和多线程下载（通过在HTTP请求头中指定Range）。
 
 ### AccessRestrictedServlet
 该类扩展自UploadedFileServlet，用于限制对某些资源文件的并发访问数量。例如：
