@@ -119,6 +119,12 @@ dao.update().inc("level", 1).execute(query);  //把所有符合query查询条件
 Foo foo = ...
 dao.update().inc("level", -1).execute(foo);  //把单个foo对象的level值减1
 ```
+默认情况下，若需要执行更新的记录不存在，则更新操作不会起作用。在某些应用场合，如果需要执行更新的记录不存在，希望能自动创建一条记录，则可以通过setUpsert(true)来实现，如下：
+```JAVA
+//如果name为Frank的记录不存在，则会自动创建一条name为Frank、level为100的记录  
+BuguQuery query = dao.query().is("name", "Frank");
+dao.update.set("level", 100).setUpsert(true).execute(query);  
+```
 
 ### 基本查询
 BuguDao类中提供了一些基本的查询方法，如下：
