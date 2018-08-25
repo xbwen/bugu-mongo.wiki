@@ -118,7 +118,7 @@ fs.remove(query);
 
 上传：Uploader、ImageUploader、Watermark
 
-读取：UploadedFileServlet、AccessRestrictedServlet
+读取：HttpFileGetter、UploadedFileServlet、AccessRestrictedServlet
 
 需要注意的是，这些辅助类，都是以BuguFS为基础的，只是做了进一步的封装和简化，方便使用。
 
@@ -365,6 +365,7 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 ### 文件的Content-MD5
 
 对于一些大文件，为了校验传输的过程中是否出错，经常需要返回文件内容的Content-MD5。默认情况下，HttpFileGetter和UploadedFileServlet都是不计算Content-MD5的，可以通过如下方式启用它：
+
 HttpFileGetter：
 ```JAVA
 @RequestMapping(value = "/getFile/{filename}", method = RequestMethod.GET)
@@ -392,9 +393,7 @@ UploadedFileServlet：
 
 在实际的项目中，经常会使用一个独立的MongoDB数据库，专门用于存放文件，而不是和业务数据混在一起。
 
-保存（上传）的时候，使用前面的Uploader类，通过setConnection("conn_2")方法指定数据库连接。
-
-获取文件的时候，同样需要指定数据库连接：
+保存（上传）的时候，使用前面的Uploader类，通过setConnection("conn_2")方法指定数据库连接。获取文件的时候，同样需要指定数据库连接。
 
 HttpFileGetter：
 ```JAVA
