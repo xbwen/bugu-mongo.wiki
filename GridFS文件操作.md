@@ -289,9 +289,32 @@ int[] size = uploader.getSize();
 int width = size[0];   //宽度
 int height = size[1];  //高度
 ```
+
 ## 通过HTTP获取文件
+为方便Web项目的开发，bugu-mongo提供了2种HTTP获取文件的方式：HttpFileGetter和UploadedFileServlet，开发者可以根据需要选择其中一种。
+
+### HttpFileGetter
+最基本的用法如下：
+```JAVA
+@RequestMapping(value = "/getFile/{filename}", method = RequestMethod.GET)
+public void getFile(HttpServletRequest request, HttpServletResponse response, @PathVariable String filename){
+    HttpFileGetter getter = new HttpFileGetter(request, response);
+    getter.response(filename);  //向HTTP客户端返回文件
+}
+```
+也可以指定匹配自定义属性：
+```JAVA
+@RequestMapping(value = "/getFile/{author}/{filename}", method = RequestMethod.GET)
+public void getFile(HttpServletRequest request, HttpServletResponse response, 
+        @PathVariable String author, @PathVariable String filename){
+    HttpFileGetter getter = new HttpFileGetter(request, response);
+    getter.setAttribute("author", author); //author是上传文件时保存到GridFS中的自定义属性
+    getter.response(filename);
+}
+```
+
 ### UploadedFileServlet
-如果你是在Web项目中使用bugu-mongo，那么，保存到GridFS中的文件，可以通过UploadedFileServlet来获取，在web.xml中配置如下：
+除了HttpFileGetter以外，也可以通过UploadedFileServlet来获取文件，在web.xml中配置如下：
 ```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
@@ -341,8 +364,18 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 
 ### 文件的Content-MD5
 
-对于一些大文件，为了校验传输的过程中是否出错，经常需要返回文件内容的Content-MD5。默认情况下，UploadedFileServlet是不计算Content-MD5的，可以通过如下方式启用它：
+对于一些大文件，为了校验传输的过程中是否出错，经常需要返回文件内容的Content-MD5。默认情况下，HttpFileGetter和UploadedFileServlet都是不计算Content-MD5的，可以通过如下方式启用它：
+HttpFileGetter：
+```JAVA
+@RequestMapping(value = "/getFile/{filename}", method = RequestMethod.GET)
+public void getFile(HttpServletRequest request, HttpServletResponse response, @PathVariable String filename){
+    HttpFileGetter getter = new HttpFileGetter(request, response);
+    getter.setContentMD5(true);
+    getter.response(filename);
+}
+```
 
+UploadedFileServlet：
 ```XML
 <servlet>
     <servlet-name>UploadedFile</servlet-name>
@@ -361,7 +394,19 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 
 保存（上传）的时候，使用前面的Uploader类，通过setConnection("conn_2")方法指定数据库连接。
 
-获取文件的时候，在Servlet配置中指定数据库连接即可：
+获取文件的时候，同样需要指定数据库连接：
+
+HttpFileGetter：
+```JAVA
+@RequestMapping(value = "/getFile/{filename}", method = RequestMethod.GET)
+public void getFile(HttpServletRequest request, HttpServletResponse response, @PathVariable String filename){
+    HttpFileGetter getter = new HttpFileGetter(request, response);
+    getter.setConnection("conn_2");
+    getter.response(filename);
+}
+```
+
+UploadedFileServlet：
 
 ```XML
 <servlet>
@@ -375,11 +420,11 @@ http://www.domain.com/UploadedFile/dimension/small/581b4a28-9b5a-4c7c-8a14-6b869
 ```
 
 ### 其它特性
-UploadedFileServlet还有如下特性：
+HttpFileGetter和UploadedFileServlet还有如下特性：
 
-（1）对于"jpg", "jpeg", "png", "gif", "bmp"等格式的图片文件，通过该Servlet获取，浏览器能对它进行缓存。其它类型的文件，则不会进行缓存。
+（1）对于"jpg", "jpeg", "png", "gif", "bmp"等格式的图片文件，浏览器能对它进行缓存。其它类型的文件，则不会进行缓存。
 
-（2）支持断点续传和多线程下载。
+（2）支持断点续传和多线程下载（通过在HTTP请求中指定Range）。
 
 ### AccessRestrictedServlet
 该类扩展自UploadedFileServlet，用于限制对某些资源文件的并发访问数量。例如：
