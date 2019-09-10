@@ -137,7 +137,7 @@ public Uploader(byte[] data, String originalName)
 
 public Uploader(byte[] data, String originalName, boolean rename)
 ```
-上面这些构造函数，如果rename = false，则以提供的originalName作为文件名来保存文件。如果rename = true，则会对文件进行重命名，由系统生成一个形如“581b4a28-9b5a-4c7c-8a14-6b8695852ba5.doc”的文件名，这是一个UUID字符串。
+上面这些构造函数，如果rename = false，则以提供的originalName作为文件名来保存文件。如果rename = true，则会对文件进行重命名，由系统生成一个形如“581b4a28-9b5a-4c7c-8a14-6b8695852ba5.doc”的文件名，这是一个UUID字符串。保存文件后，可以通过uploader.getFilename()来获取重命名后的文件名。
 
 这里，以一个简单的新闻系统为例。
 
