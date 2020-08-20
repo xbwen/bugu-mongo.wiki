@@ -278,7 +278,11 @@ public class CreateProductAction extends ActionSupport{
     ...
 }
 ```
-public void compress(String dimension, int maxWidth, int maxHeight) 方法中，dimension是指图片尺寸的类型，用来区分同一图片的不同尺寸的拷贝。经过compress方法压缩保存后的图片文件，和原图有相同的filename。
+public void compress(String dimension, int maxWidth, int maxHeight) 方法中，dimension是指图片尺寸的类型，用来区分同一图片的不同尺寸的拷贝。该方法压缩后的图片，保持原有的比例。
+
+如果不想保持原有的图片比例，而是填充整个指定的尺寸，则使用public void compress(String dimension, int maxWidth, int maxHeight, boolean filling)方法，将filling参数设为true。 
+
+经过compress方法压缩保存后的图片文件，和原图有相同的filename。
 
 ### 获取图片尺寸
 通过ImageUploader上传的图片，经过保存后，还可以取得图片的宽度和高度，代码示例如下：
